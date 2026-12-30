@@ -19,7 +19,7 @@ async function main() {
   const existingIds = new Set(feed.incidents.map((i) => i.id));
 
   const res = await fetch(CISA_KEV_URL, {
-    headers: { 'User-Agent': 'AEGIS-Cyber-Command-Daily-Sync/1.0' }
+    headers: { 'User-Agent': 'Dark-3D-Cyber-Hack-News-Daily-Sync/1.0' }
   });
   if (!res.ok) {
     throw new Error(`Failed to fetch CISA KEV catalog: HTTP ${res.status}`);
