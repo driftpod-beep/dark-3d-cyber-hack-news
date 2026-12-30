@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS // 3D Global AIA Cyber Command</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #070d19;
+      --content: #0f172a;
+      --card: #0f172a;
+      --card-border: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #38bdf8;
+      --primary-foreground: #020617;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #e2e8f0;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    #globe-canvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    #globe-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Top Game HUD Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border border-[var(--border)]" style="background: color-mix(in srgb, var(--primary) 16%, transparent);">
+          <svg class="w-5 h-5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">AEGIS // 3D Global AIA Cyber Command</h1>
+            <span id="defcon-badge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full border">
+              DEFCON 2 · CRITICAL
+            </span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Live Global AIA &amp; Sector Cyber Threat Monitor · Drag 3D Earth to rotate, scroll to zoom, hover or click beacons for country dossiers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Player Stats, Record Sheet & Theme -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-1.5 flex items-center gap-3">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Rank</div>
+            <div id="player-rank" class="text-xs font-semibold text-[var(--primary)]">Tier-1 Cyber Sentinel</div>
+          </div>
+          <div class="h-6 w-px bg-[var(--border)]"></div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">XP Score</div>
+            <div id="player-xp" class="text-xs font-mono font-bold tabular-nums">0 XP</div>
+          </div>
+          <div class="h-6 w-px bg-[var(--border)]"></div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Mitigated</div>
+            <div id="mitigated-count" class="text-xs font-mono font-bold tabular-nums text-[var(--success)]">0 / 0</div>
+          </div>
+        </div>
+
+        <a href="https://docs.google.com/spreadsheets/d/1v3N1MtYQbtB1z22qf0J-6nEKTaHFB-riZeESAgJ92XI/edit" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1.5">
+          <span>📊 Record Sheet</span>
+        </a>
+
+        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">
+          ☀️ Light
+        </button>
+      </div>
+    </header>
+
+    <!-- Status & Filters Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
+          <span class="text-[var(--muted-foreground)]">
+            Latest Intel Snapshot: <strong id="feed-updated-label" class="text-[var(--foreground)]">2026-12-30</strong> · Daily Automated Feed Active
+          </span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
+          <span id="stats-hacked" class="tabular-nums">Hacked: <strong class="text-[var(--error)]">0</strong></span>
+          <span id="stats-potential" class="tabular-nums">Potential: <strong class="text-[var(--warning)]">0</strong></span>
+          <button onclick="resetGameState()" class="text-xs underline hover:text-[var(--foreground)] cursor-pointer">Reset Triage XP</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="industry-filters" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0 max-w-full"></div>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <select id="sector-filter" onchange="applyFilters()" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[var(--foreground)]">
+            <option value="all">All Sectors (Gov &amp; Private)</option>
+            <option value="Private">Private Company Only</option>
+            <option value="Government">Government Only</option>
+          </select>
+          <select id="status-filter" onchange="applyFilters()" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[var(--foreground)]">
+            <option value="all">All Threat Types</option>
+            <option value="Hacked">Hacked (Confirmed)</option>
+            <option value="Potential Hack">Potential Hack (Alert / Advisory)</option>
+          </select>
+          <input id="search-input" type="text" oninput="applyFilters()" placeholder="Search country, org, news..." class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[var(--foreground)] placeholder:text-[var(--placeholder)] min-w-[170px] flex-1 sm:flex-initial" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tactical Grid -->
+    <div id="main-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- Large Interactive 3D Earth Panel -->
+      <div id="globe-panel" class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span>3D Orbital Threat Globe</span>
+              <span id="coords-readout" class="text-xs font-mono font-normal text-[var(--muted-foreground)] tabular-nums">LAT 22°N · LON 114°E</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Drag globe to spin 360° · Scroll or use <span class="font-mono">+ / -</span> to zoom · Click any beacon to fly in &amp; open country list
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2.5 text-xs mr-1">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span> Hacked</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span> Potential / Alert</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span> Secured</span>
+            </div>
+            <button id="theater-btn" onclick="toggleTheaterMode()" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer font-medium">
+              ⛶ Expand Full Width
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Region Jump Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap max-w-full pb-1 sm:pb-0">
+            <span class="text-xs text-[var(--muted-foreground)] mr-1">Jump to:</span>
+            <button onclick="flyToRegion(114, 24, 1.3)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Asia-Pacific</button>
+            <button onclick="flyToRegion(-92, 38, 1.18)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">North America</button>
+            <button onclick="flyToRegion(6, 48, 1.35)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Europe</button>
+            <button onclick="flyToRegion(72, 28, 1.25)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Central &amp; South Asia</button>
+            <button onclick="flyToRegion(148, -32, 1.2)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Australia &amp; NZ</button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="spin-btn" onclick="toggleAutoSpin()" class="text-xs px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] bg-[var(--background)] cursor-pointer font-medium">
+              ⟳ Auto-Spin: ON
+            </button>
+            <button onclick="adjustZoom(0.18)" title="Zoom In" class="text-xs w-7 h-7 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-bold">+</button>
+            <button onclick="adjustZoom(-0.18)" title="Zoom Out" class="text-xs w-7 h-7 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-bold">−</button>
+            <button onclick="resetCamera()" title="Reset Globe View" class="text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- Large 3D Canvas Stage -->
+        <div id="globe-stage" class="relative w-full h-[460px] sm:h-[600px] rounded-xl border border-[var(--card-border)] overflow-hidden bg-[var(--background)] select-none">
+          <canvas id="globe-canvas" class="w-full h-full block"></canvas>
+
+          <div id="country-quick-strip" class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-1 px-2 rounded-lg border border-[var(--card-border)]" style="background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(6px);"></div>
+
+          <div id="map-tooltip" class="hidden pointer-events-none absolute z-20 max-w-[285px] bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Country Incident Dossier -->
+      <aside id="dossier-panel" class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="dossier-flag" class="text-base">🌐</span>
+              <h2 id="dossier-title" class="text-sm font-bold">Global Priority Feed</h2>
+            </div>
+            <p id="dossier-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Click any 3D beacon on Earth to filter incidents by country.
+            </p>
+          </div>
+          <button id="clear-country-btn" onclick="selectCountry(null)" class="hidden text-xs px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--background)] cursor-pointer shrink-0">
+            All Countries
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Total</div>
+            <div id="m-total" class="text-sm font-bold tabular-nums">0</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Hacked</div>
+            <div id="m-hacked" class="text-sm font-bold tabular-nums text-[var(--error)]">0</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Alerts</div>
+            <div id="m-potential" class="text-sm font-bold tabular-nums text-[var(--warning)]">0</div>
+          </div>
+        </div>
+
+        <div id="incident-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom Mission Log -->
+    <footer class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div id="mission-log" class="flex items-center gap-2">
+        <span class="font-mono text-[var(--primary)] font-semibold">[CMD LOG]</span>
+        <span>Live 3D Orbital Globe initialized. Click any country beacon to inspect verified AIA &amp; sector cyber incidents.</span>
+      </div>
+      <div id="footer-snapshot" class="shrink-0 font-mono">
+        Snapshot: 2026-12-30
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let COUNTRIES = {
+      "HKG": { name: "Hong Kong", flag: "🇭🇰", lat: 22.3, lon: 114.2 },
+      "USA": { name: "United States", flag: "🇺🇸", lat: 38.9, lon: -95.0 },
+      "KOR": { name: "South Korea", flag: "🇰🇷", lat: 36.5, lon: 127.8 },
+      "SGP": { name: "Singapore", flag: "🇸🇬", lat: 1.35, lon: 103.8 },
+      "DEU": { name: "Germany", flag: "🇩🇪", lat: 51.2, lon: 10.4 },
+      "UZB": { name: "Uzbekistan", flag: "🇺🇿", lat: 41.3, lon: 64.6 },
+      "JPN": { name: "Japan", flag: "🇯🇵", lat: 36.2, lon: 138.5 },
+      "CHN": { name: "China", flag: "🇨🇳", lat: 34.5, lon: 106.0 },
+      "GBR": { name: "United Kingdom", flag: "🇬🇧", lat: 52.5, lon: -1.5 },
+      "PRT": { name: "Portugal", flag: "🇵🇹", lat: 39.4, lon: -8.2 },
+      "NZL": { name: "New Zealand", flag: "🇳🇿", lat: -41.3, lon: 174.8 },
+      "AUS": { name: "Australia", flag: "🇦🇺", lat: -27.0, lon: 135.0 },
+      "CAN": { name: "Canada", flag: "🇨🇦", lat: 52.0, lon: -102.0 },
+      "IND": { name: "India", flag: "🇮🇳", lat: 17.4, lon: 78.5 }
+    };
+
+    const LANDMASSES = [
+      [[-166,60],[-162,66],[-155,71],[-140,70],[-125,70],[-110,68],[-95,68],[-95,49],[-123,49],[-130,54],[-140,60],[-152,59],[-166,60]],
+      [[-95,68],[-82,66],[-78,53],[-68,59],[-60,55],[-55,51],[-64,45],[-75,45],[-82,42],[-95,49],[-95,68]],
+      [[-124,49],[-95,49],[-82,42],[-75,45],[-67,45],[-70,41],[-76,35],[-81,25],[-83,30],[-90,29],[-97,26],[-97,19],[-105,20],[-112,31],[-117,32],[-123,38],[-124,49]],
+      [[-97,19],[-88,21],[-87,16],[-83,15],[-83,10],[-78,8],[-80,7],[-85,11],[-92,15],[-97,19]],
+      [[-52,60],[-42,60],[-22,70],[-18,78],[-32,83],[-55,81],[-68,76],[-56,68],[-52,60]],
+      [[-78,9],[-72,12],[-62,10],[-51,4],[-35,-5],[-38,-14],[-48,-18],[-76,-15],[-81,-5],[-78,9]],
+      [[-76,-15],[-48,-18],[-40,-22],[-48,-28],[-53,-34],[-62,-40],[-68,-54],[-74,-52],[-73,-40],[-71,-30],[-70,-18],[-76,-15]],
+      [[-10,52],[-6,58],[0,58],[2,52],[-5,50],[-10,52]],
+      [[-9,43],[-9,37],[-2,36],[3,42],[8,44],[15,38],[18,40],[14,45],[19,45],[24,40],[28,41],[29,46],[24,55],[14,54],[8,54],[4,51],[-5,48],[-9,43]],
+      [[5,59],[10,58],[12,56],[18,59],[20,64],[26,71],[31,70],[29,60],[22,55],[24,59],[28,59],[28,55],[21,55],[16,60],[12,64],[5,59]],
+      [[-17,15],[-17,21],[-13,28],[-6,36],[10,37],[12,33],[25,32],[25,15],[12,5],[3,6],[-8,4],[-17,15]],
+      [[25,32],[33,31],[38,22],[43,12],[51,12],[45,2],[40,-5],[39,-15],[24,-15],[12,-6],[9,4],[12,5],[25,15],[25,32]],
+      [[12,-6],[24,-15],[39,-15],[35,-25],[28,-33],[18,-35],[15,-24],[12,-15],[12,-6]],
+      [[44,-16],[49,-12],[50,-18],[47,-25],[43,-24],[44,-16]],
+      [[27,41],[40,41],[48,38],[49,30],[56,26],[59,22],[52,15],[44,13],[39,21],[34,29],[35,36],[27,41]],
+      [[28,46],[28,60],[32,69],[44,68],[62,69],[65,52],[48,46],[38,45],[28,46]],
+      [[62,69],[85,73],[108,76],[110,52],[85,48],[65,42],[52,45],[65,52],[62,69]],
+      [[108,76],[140,73],[175,68],[170,60],[156,51],[142,54],[135,45],[110,52],[108,76]],
+      [[48,38],[65,42],[76,36],[88,28],[90,22],[80,14],[77,8],[72,19],[67,24],[57,26],[49,30],[48,38]],
+      [[85,48],[110,52],[135,45],[130,42],[129,35],[126,35],[125,39],[121,39],[122,31],[119,25],[114,22],[108,21],[100,22],[92,27],[78,35],[85,48]],
+      [[92,27],[100,22],[108,21],[109,12],[105,9],[101,13],[104,1],[100,6],[98,16],[92,21],[92,27]],
+      [[130,32],[134,34],[139,35],[142,40],[145,44],[140,42],[136,37],[131,34],[130,32]],
+      [[96,5],[105,-6],[114,-8],[114,-7],[106,-5],[99,2],[96,5]],
+      [[109,1],[116,6],[118,1],[115,-4],[110,-3],[109,1]],
+      [[120,18],[123,14],[126,7],[122,6],[120,13],[120,18]],
+      [[114,-22],[122,-17],[131,-12],[136,-12],[142,-11],[146,-18],[153,-27],[150,-37],[141,-38],[131,-32],[116,-35],[113,-26],[114,-22]],
+      [[173,-35],[178,-38],[172,-43],[167,-46],[170,-41],[173,-35]]
+    ];
+
+    const INDUSTRIES = ["All", "Financial", "Tech", "Insurance", "Government", "Healthcare", "Energy"];
+
+    function subdividePolygons(polys) {
+      return polys.map(ring => {
+        const out = [];
+        for (let i = 0; i < ring.length - 1; i++) {
+          const [lon1, lat1] = ring[i];
+          const [lon2, lat2] = ring[i + 1];
+          const steps = Math.max(1, Math.ceil(Math.hypot(lon2 - lon1, lat2 - lat1) / 3.5));
+          for (let s = 0; s < steps; s++) {
+            const t = s / steps;
+            out.push([lon1 + (lon2 - lon1) * t, lat1 + (lat2 - lat1) * t]);
+          }
+        }
+        out.push(ring[ring.length - 1]);
+        return out;
+      });
+    }
+    const SUBDIVIDED_LAND = subdividePolygons(LANDMASSES);
+
+    const STARS = Array.from({ length: 90 }, (_, i) => ({
+      u: ((i * 73 + 19) % 100) / 100,
+      v: ((i * 41 + 7) % 100) / 100,
+      r: (i % 3 === 0) ? 1.4 : 0.9,
+      phase: i * 0.7
+    }));
+
+    const PROGRESS_STORAGE_KEY = "aegis_player_progress_v2";
+
+    let state = {
+      incidents: [],
+      mitigatedIds: [],
+      xp: 0,
+      selectedCountry: null,
+      hoveredCountry: null,
+      industry: "All",
+      sector: "all",
+      status: "all",
+      search: "",
+      theaterMode: false
+    };
+
+    let cam = {
+      lon: 114,
+      lat: 22,
+      zoom: 1.08,
+      velLon: 0,
+      velLat: 0,
+      autoSpin: true,
+      dragging: false,
+      dragMoved: false,
+      lastX: 0,
+      lastY: 0,
+      targetLon: null,
+      targetLat: null,
+      targetZoom: null
+    };
+
+    let projectedBeacons = [];
+    let filteredCache = [];
+    let themePalette = {};
+    const DEG2RAD = Math.PI / 180;
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.classList.toggle("light");
+      document.getElementById("theme-btn").textContent = isLight ? "🌙 Dark" : "☀️ Light";
+      updateThemePalette();
+    }
+
+    function updateThemePalette() {
+      const styles = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains("light");
+      const getVar = (name, fallback) => (styles.getPropertyValue(name).trim() || fallback);
+
+      themePalette = {
+        isLight,
+        bg: getVar("--background", isLight ? "#f8fafc" : "#070d19"),
+        card: getVar("--card", isLight ? "#ffffff" : "#0f172a"),
+        fg: getVar("--foreground", isLight ? "#0f172a" : "#f1f5f9"),
+        muted: getVar("--muted-foreground", isLight ? "#64748b" : "#94a3b8"),
+        border: getVar("--border", isLight ? "#cbd5e1" : "#334155"),
+        primary: getVar("--primary", "#38bdf8"),
+        error: getVar("--error", "#ef4444"),
+        warning: getVar("--warning", "#f59e0b"),
+        success: getVar("--success", "#10b981"),
+        oceanCenter: isLight ? "#dbeafe" : "#0f294a",
+        oceanEdge: isLight ? "#93c5fd" : "#050d1a",
+        landFill: isLight ? "rgba(30, 64, 175, 0.18)" : "rgba(56, 189, 248, 0.18)",
+        landStroke: isLight ? "rgba(30, 64, 175, 0.55)" : "rgba(56, 189, 248, 0.62)",
+        gridLine: isLight ? "rgba(15, 23, 42, 0.09)" : "rgba(148, 163, 184, 0.13)",
+        equatorLine: isLight ? "rgba(37, 99, 235, 0.28)" : "rgba(56, 189, 248, 0.32)",
+        atmoInner: isLight ? "rgba(59, 130, 246, 0.22)" : "rgba(56, 189, 248, 0.32)",
+        atmoOuter: "rgba(56, 189, 248, 0)"
+      };
+    }
+
+    async function loadLiveFeed() {
+      try {
+        const res = await fetch(`./data/incidents.json?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.countries) COUNTRIES = { ...COUNTRIES, ...data.countries };
+          if (Array.isArray(data.incidents)) state.incidents = data.incidents;
+          if (data.updatedAt) {
+            document.getElementById("feed-updated-label").textContent = data.updatedAt;
+            document.getElementById("footer-snapshot").textContent = `Snapshot: ${data.updatedAt}`;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load external JSON feed:", e);
+      }
+
+      try {
+        const saved = localStorage.getItem(PROGRESS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const validIds = new Set(state.incidents.map(i => i.id));
+          state.mitigatedIds = (parsed.mitigatedIds || []).filter(id => validIds.has(id));
+          state.xp = parsed.xp || 0;
+        }
+      } catch (e) {}
+      refreshUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+          mitigatedIds: state.mitigatedIds,
+          xp: state.xp
+        }));
+      } catch (e) {}
+    }
+
+    function resetGameState() {
+      state.mitigatedIds = [];
+      state.xp = 0;
+      state.selectedCountry = null;
+      saveProgress();
+      logCommand(`Player triage progress reset across ${state.incidents.length} live incidents.`);
+      refreshUI();
+    }
+
+    function getRank(xp) {
+      if (xp >= 1500) return "Global Cyber Marshall";
+      if (xp >= 900) return "Principal Threat Hunter";
+      if (xp >= 450) return "Senior SOC Commander";
+      if (xp >= 150) return "Tier-2 AI Defender";
+      return "Tier-1 Cyber Sentinel";
+    }
+
+    function getFilteredIncidents() {
+      const q = state.search.trim().toLowerCase();
+      return state.incidents.filter(inc => {
+        if (state.industry !== "All" && inc.industry !== state.industry) return false;
+        if (state.sector !== "all" && inc.sector !== state.sector) return false;
+        if (state.status !== "all" && inc.status !== state.status) return false;
+        if (q) {
+          const cName = (COUNTRIES[inc.country]?.name || "").toLowerCase();
+          const hay = `${cName} ${inc.country} ${inc.org} ${inc.industry} ${inc.source} ${inc.headline} ${inc.summary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function project3D(lat, lon, rotLat, rotLon, alt = 1.0) {
+      const phi = lat * DEG2RAD;
+      const lam = (lon - rotLon) * DEG2RAD;
+      const phi0 = rotLat * DEG2RAD;
+      const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi);
+      const cosLam = Math.cos(lam), sinLam = Math.sin(lam);
+      const cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+
+      return {
+        x: cosPhi * sinLam * alt,
+        y: (cosPhi0 * sinPhi - sinPhi0 * cosPhi * cosLam) * alt,
+        z: (sinPhi0 * sinPhi + cosPhi0 * cosPhi * cosLam) * alt
+      };
+    }
+
+    function slerpLatLon(lat1, lon1, lat2, lon2, t) {
+      const p1 = lat1 * DEG2RAD, l1 = lon1 * DEG2RAD;
+      const p2 = lat2 * DEG2RAD, l2 = lon2 * DEG2RAD;
+      const v1 = [Math.cos(p1) * Math.cos(l1), Math.cos(p1) * Math.sin(l1), Math.sin(p1)];
+      const v2 = [Math.cos(p2) * Math.cos(l2), Math.cos(p2) * Math.sin(l2), Math.sin(p2)];
+      let dot = Math.max(-1, Math.min(1, v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]));
+      const omega = Math.acos(dot);
+      if (omega < 1e-4) return { lat: lat1, lon: lon1 };
+      const sinO = Math.sin(omega);
+      const a = Math.sin((1 - t) * omega) / sinO;
+      const b = Math.sin(t * omega) / sinO;
+      return {
+        lat: Math.asin(Math.max(-1, Math.min(1, a * v1[2] + b * v2[2]))) / DEG2RAD,
+        lon: Math.atan2(a * v1[1] + b * v2[1], a * v1[0] + b * v2[0]) / DEG2RAD
+      };
+    }
+
+    const canvas = document.getElementById("globe-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const stage = document.getElementById("globe-stage");
+      const dpr = window.devicePixelRatio || 1;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+    }
+
+    function drawGlobeFrame(now) {
+      resizeCanvas();
+      const dpr = window.devicePixelRatio || 1;
+      const W = canvas.width / dpr;
+      const H = canvas.height / dpr;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+
+      if (cam.targetLon !== null) {
+        let dLon = ((cam.targetLon - cam.lon + 540) % 360) - 180;
+        let dLat = cam.targetLat - cam.lat;
+        let dZoom = cam.targetZoom - cam.zoom;
+        cam.lon += dLon * 0.1;
+        cam.lat += dLat * 0.1;
+        cam.zoom += dZoom * 0.1;
+        if (Math.abs(dLon) < 0.25 && Math.abs(dLat) < 0.25 && Math.abs(dZoom) < 0.01) {
+          cam.lon = cam.targetLon; cam.lat = cam.targetLat; cam.zoom = cam.targetZoom; cam.targetLon = null;
+        }
+      } else if (!cam.dragging) {
+        if (Math.abs(cam.velLon) > 0.005 || Math.abs(cam.velLat) > 0.005) {
+          cam.lon += cam.velLon;
+          cam.lat = Math.max(-72, Math.min(72, cam.lat + cam.velLat));
+          cam.velLon *= 0.93;
+          cam.velLat *= 0.93;
+        } else if (cam.autoSpin && !state.hoveredCountry) {
+          cam.lon = (cam.lon + 0.15) % 360;
+        }
+      }
+
+      cam.lon = ((cam.lon + 540) % 360) - 180;
+
+      const latDir = cam.lat >= 0 ? "N" : "S";
+      const lonDir = cam.lon >= 0 ? "E" : "W";
+      document.getElementById("coords-readout").textContent =
+        `LAT ${Math.abs(Math.round(cam.lat))}°${latDir} · LON ${Math.abs(Math.round(cam.lon))}°${lonDir} · ${cam.zoom.toFixed(2)}x`;
+
+      const cx = W / 2;
+      const cy = H / 2 - 12;
+      const R = Math.min(W, H - 36) * 0.43 * cam.zoom;
+
+      if (!themePalette.isLight) {
+        for (const s of STARS) {
+          const sx = s.u * W, sy = s.v * H;
+          if (Math.hypot(sx - cx, sy - cy) < R * 1.03) continue;
+          const alpha = 0.2 + 0.25 * Math.sin(now * 0.002 + s.phase);
+          ctx.fillStyle = `rgba(148, 163, 184, ${alpha.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      ctx.strokeStyle = themePalette.gridLine;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.11, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const atmoGrad = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.14);
+      atmoGrad.addColorStop(0, themePalette.atmoInner);
+      atmoGrad.addColorStop(1, themePalette.atmoOuter);
+      ctx.fillStyle = atmoGrad;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fill();
+
+      const oceanGrad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.08, cx, cy, R);
+      oceanGrad.addColorStop(0, themePalette.oceanCenter);
+      oceanGrad.addColorStop(1, themePalette.oceanEdge);
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = oceanGrad; ctx.fill();
+      ctx.clip();
+
+      ctx.lineWidth = 0.85;
+      for (let lat = -60; lat <= 60; lat += 20) {
+        ctx.strokeStyle = (lat === 0) ? themePalette.equatorLine : themePalette.gridLine;
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 5) {
+          const p = project3D(lat, lon, cam.lat, cam.lon);
+          if (p.z > 0) {
+            const sx = cx + p.x * R, sy = cy - p.y * R;
+            if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = themePalette.gridLine;
+      for (let lon = -180; lon < 180; lon += 20) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -80; lat <= 80; lat += 5) {
+          const p = project3D(lat, lon, cam.lat, cam.lon);
+          if (p.z > 0) {
+            const sx = cx + p.x * R, sy = cy - p.y * R;
+            if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = themePalette.landFill;
+      ctx.strokeStyle = themePalette.landStroke;
+      ctx.lineWidth = 1.25;
+
+      for (const ring of SUBDIVIDED_LAND) {
+        let maxZ = -1;
+        const pts = ring.map(([lon, lat]) => {
+          const p = project3D(lat, lon, cam.lat, cam.lon);
+          if (p.z > maxZ) maxZ = p.z;
+          return p;
+        });
+        if (maxZ <= 0.01) continue;
+
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          let { x, y, z } = pts[i];
+          if (z < 0) {
+            const len = Math.hypot(x, y) || 0.001;
+            x *= 1.04 / len; y *= 1.04 / len;
+          }
+          const sx = cx + x * R, sy = cy - y * R;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      const rimGrad = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R);
+      rimGrad.addColorStop(0, "rgba(0,0,0,0)");
+      rimGrad.addColorStop(1, themePalette.isLight ? "rgba(30, 58, 138, 0.18)" : "rgba(2, 6, 23, 0.55)");
+      ctx.fillStyle = rimGrad;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = themePalette.landStroke;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      const byCountry = {};
+      for (const inc of filteredCache) {
+        if (!byCountry[inc.country]) byCountry[inc.country] = [];
+        byCountry[inc.country].push(inc);
+      }
+
+      const activeCodes = Object.keys(byCountry);
+      for (let i = 0; i < activeCodes.length - 1; i++) {
+        const cA = COUNTRIES[activeCodes[i]];
+        const cB = COUNTRIES[activeCodes[(i * 3 + 1) % activeCodes.length]];
+        if (!cA || !cB || cA === cB) continue;
+
+        const steps = 28;
+        let arcPts = [], anyVisible = false;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const pos = slerpLatLon(cA.lat, cA.lon, cB.lat, cB.lon, t);
+          const p = project3D(pos.lat, pos.lon, cam.lat, cam.lon, 1 + 0.14 * Math.sin(Math.PI * t));
+          if (p.z > -0.05) anyVisible = true;
+          arcPts.push(p);
+        }
+        if (!anyVisible) continue;
+
+        ctx.strokeStyle = themePalette.primary;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        let drawing = false;
+        for (const p of arcPts) {
+          if (!(p.z < 0 && Math.hypot(p.x, p.y) < 1.0)) {
+            const sx = cx + p.x * R, sy = cy - p.y * R;
+            if (!drawing) { ctx.moveTo(sx, sy); drawing = true; } else ctx.lineTo(sx, sy);
+          } else drawing = false;
+        }
+        ctx.stroke();
+
+        const pkt = arcPts[Math.floor(((now * 0.018 + i * 7) % steps))];
+        if (pkt && !(pkt.z < 0 && Math.hypot(pkt.x, pkt.y) < 1.0)) {
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = themePalette.primary;
+          ctx.beginPath(); ctx.arc(cx + pkt.x * R, cy - pkt.y * R, 2.4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      projectedBeacons = [];
+      const pulsePhase = (now % 2000) / 2000;
+      const visibleNodes = [];
+
+      Object.entries(COUNTRIES).forEach(([code, meta]) => {
+        const list = byCountry[code] || [];
+        if (list.length === 0) return;
+        const surf = project3D(meta.lat, meta.lon, cam.lat, cam.lon, 1.0);
+        const top = project3D(meta.lat, meta.lon, cam.lat, cam.lon, 1.055);
+        if (surf.z > -0.02) visibleNodes.push({ code, meta, list, surf, top });
+      });
+      visibleNodes.sort((a, b) => a.surf.z - b.surf.z);
+
+      for (const node of visibleNodes) {
+        const { code, list, surf, top } = node;
+        const unmitigated = list.filter(i => !state.mitigatedIds.includes(i.id));
+        let color = themePalette.success;
+        if (unmitigated.some(i => i.status === "Hacked")) color = themePalette.error;
+        else if (unmitigated.some(i => i.status === "Potential Hack")) color = themePalette.warning;
+
+        const sx = cx + surf.x * R, sy = cy - surf.y * R;
+        const tx = cx + top.x * R, ty = cy - top.y * R;
+        const isSelected = state.selectedCountry === code;
+        const isHovered = state.hoveredCountry === code;
+
+        if (unmitigated.length > 0) {
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = (1 - pulsePhase) * 0.8;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(sx, sy, 6 + pulsePhase * 16, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.strokeStyle = color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty); ctx.stroke();
+
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
+
+        const headR = (isSelected || isHovered) ? 8.5 : Math.min(8.5, 5 + list.length * 0.8);
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(tx, ty, headR, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = themePalette.bg; ctx.lineWidth = 1.6; ctx.stroke();
+
+        if (isSelected || isHovered) {
+          ctx.strokeStyle = themePalette.fg; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(tx, ty, headR + 4, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        if (surf.z > 0.12 || isSelected || isHovered) {
+          const labelText = `${code} (${list.length})`;
+          ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+          const boxW = ctx.measureText(labelText).width + 12;
+          const boxH = 20;
+          const bx = tx - boxW / 2, by = ty - headR - boxH - 5;
+
+          ctx.fillStyle = themePalette.card;
+          ctx.globalAlpha = 0.88;
+          ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 5); ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.strokeStyle = (isSelected || isHovered) ? color : themePalette.border;
+          ctx.lineWidth = (isSelected || isHovered) ? 1.5 : 1;
+          ctx.stroke();
+
+          ctx.fillStyle = themePalette.fg;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(labelText, tx, by + boxH / 2);
+        }
+
+        projectedBeacons.push({ code, list, x: tx, y: ty, sx, sy, hitR: Math.max(16, headR + 8), z: surf.z });
+      }
+
+      ctx.restore();
+      requestAnimationFrame(drawGlobeFrame);
+    }
+
+    function findBeaconAt(mx, my) {
+      for (let i = projectedBeacons.length - 1; i >= 0; i--) {
+        const b = projectedBeacons[i];
+        if (Math.hypot(mx - b.x, my - b.y) <= b.hitR || Math.hypot(mx - b.sx, my - b.sy) <= b.hitR) return b;
+      }
+      return null;
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      cam.dragging = true; cam.dragMoved = false; cam.targetLon = null;
+      cam.velLon = 0; cam.velLat = 0;
+      cam.lastX = e.clientX; cam.lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+
+      if (cam.dragging) {
+        const dx = e.clientX - cam.lastX, dy = e.clientY - cam.lastY;
+        if (Math.hypot(dx, dy) > 3) cam.dragMoved = true;
+        const sens = 0.32 / cam.zoom;
+        cam.velLon = -dx * sens; cam.velLat = dy * sens;
+        cam.lon += cam.velLon;
+        cam.lat = Math.max(-72, Math.min(72, cam.lat + cam.velLat));
+        cam.lastX = e.clientX; cam.lastY = e.clientY;
+        hideTooltip();
+        return;
+      }
+
+      const hit = findBeaconAt(mx, my);
+      if (hit) {
+        state.hoveredCountry = hit.code;
+        canvas.style.cursor = "pointer";
+        showTooltip(e, hit.code, hit.list);
+      } else {
+        state.hoveredCountry = null;
+        canvas.style.cursor = "grab";
+        hideTooltip();
+      }
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      const wasClick = !cam.dragMoved;
+      cam.dragging = false;
+      canvas.releasePointerCapture(e.pointerId);
+      if (wasClick) {
+        const rect = canvas.getBoundingClientRect();
+        const hit = findBeaconAt(e.clientX - rect.left, e.clientY - rect.top);
+        if (hit) selectCountry(hit.code, true);
+      }
+    });
+
+    canvas.addEventListener("pointerleave", () => { state.hoveredCountry = null; hideTooltip(); });
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); adjustZoom(e.deltaY < 0 ? 0.12 : -0.12); }, { passive: false });
+
+    function adjustZoom(delta) { cam.targetLon = null; cam.zoom = Math.max(0.75, Math.min(2.3, cam.zoom + delta)); }
+    function flyToRegion(lon, lat, zoom = 1.2) { cam.targetLon = lon; cam.targetLat = lat; cam.targetZoom = zoom; cam.velLon = 0; cam.velLat = 0; }
+    function resetCamera() { state.selectedCountry = null; flyToRegion(114, 22, 1.08); refreshUI(); }
+
+    function toggleAutoSpin() {
+      cam.autoSpin = !cam.autoSpin;
+      const btn = document.getElementById("spin-btn");
+      btn.textContent = cam.autoSpin ? "⟳ Auto-Spin: ON" : "⟳ Auto-Spin: PAUSED";
+      btn.className = cam.autoSpin
+        ? "text-xs px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] bg-[var(--background)] cursor-pointer font-medium"
+        : "text-xs px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--background)] cursor-pointer font-medium";
+    }
+
+    function toggleTheaterMode() {
+      state.theaterMode = !state.theaterMode;
+      const globePanel = document.getElementById("globe-panel");
+      const dossierPanel = document.getElementById("dossier-panel");
+      const stage = document.getElementById("globe-stage");
+      const btn = document.getElementById("theater-btn");
+
+      if (state.theaterMode) {
+        globePanel.className = "xl:col-span-12 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 relative";
+        dossierPanel.className = "xl:col-span-12 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3";
+        stage.className = "relative w-full h-[540px] sm:h-[720px] rounded-xl border border-[var(--card-border)] overflow-hidden bg-[var(--background)] select-none";
+        btn.textContent = "⛌ Exit Full Width";
+      } else {
+        globePanel.className = "xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 relative";
+        dossierPanel.className = "xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3";
+        stage.className = "relative w-full h-[460px] sm:h-[600px] rounded-xl border border-[var(--card-border)] overflow-hidden bg-[var(--background)] select-none";
+        btn.textContent = "⛶ Expand Full Width";
+      }
+    }
+
+    function showTooltip(event, code, list) {
+      const tip = document.getElementById("map-tooltip");
+      const meta = COUNTRIES[code];
+      const hacked = list.filter(i => i.status === "Hacked").length;
+      const potential = list.filter(i => i.status === "Potential Hack").length;
+      const latest = list[0];
+
+      tip.innerHTML = `
+        <div class="flex items-center justify-between gap-2 font-bold mb-1">
+          <span>${meta.flag} ${meta.name}</span>
+          <span class="font-mono text-[var(--primary)]">${list.length} report${list.length > 1 ? "s" : ""}</span>
+        </div>
+        <div class="flex items-center gap-2 mb-1.5 text-xs">
+          <span class="text-[var(--error)] font-semibold">${hacked} Hacked</span>
+          <span class="text-[var(--muted-foreground)]">·</span>
+          <span class="text-[var(--warning)] font-semibold">${potential} Alert/Advisory</span>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-1.5">
+          <div class="font-semibold text-[var(--foreground)]">${latest.date} · ${latest.org}</div>
+          <div class="mt-0.5">${latest.headline}</div>
+          <div class="mt-1 font-mono text-[var(--primary)]">Click beacon to inspect country list →</div>
+        </div>
+      `;
+      tip.classList.remove("hidden");
+
+      const rect = document.getElementById("globe-stage").getBoundingClientRect();
+      let left = event.clientX - rect.left + 16;
+      let top = event.clientY - rect.top + 16;
+      if (left + 290 > rect.width) left = Math.max(8, event.clientX - rect.left - 295);
+      if (top + 165 > rect.height) top = Math.max(8, event.clientY - rect.top - 170);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    function hideTooltip() { document.getElementById("map-tooltip").classList.add("hidden"); }
+
+    function selectCountry(code, fly = false) {
+      state.selectedCountry = code;
+      if (code && COUNTRIES[code] && fly) {
+        flyToRegion(COUNTRIES[code].lon, COUNTRIES[code].lat, Math.max(cam.zoom, 1.32));
+        logCommand(`Locked orbital camera onto ${COUNTRIES[code].name} (${code}).`);
+      }
+      refreshUI();
+      if (code && (window.innerWidth < 1280 || state.theaterMode)) {
+        document.getElementById("dossier-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function setIndustry(ind) { state.industry = ind; refreshUI(); }
+
+    function applyFilters() {
+      state.sector = document.getElementById("sector-filter").value;
+      state.status = document.getElementById("status-filter").value;
+      state.search = document.getElementById("search-input").value;
+      refreshUI();
+    }
+
+    function mitigateIncident(id) {
+      if (state.mitigatedIds.includes(id)) return;
+      const inc = state.incidents.find(i => i.id === id);
+      if (!inc) return;
+      state.mitigatedIds.push(id);
+      const pts = inc.status === "Potential Hack" ? 150 : 120;
+      state.xp += pts;
+      saveProgress();
+      logCommand(`+${pts} XP · ${inc.status === "Potential Hack" ? "AI Shield deployed" : "Breach triaged"} for ${inc.org}.`);
+      refreshUI();
+    }
+
+    function logCommand(msg) {
+      document.getElementById("mission-log").innerHTML =
+        `<span class="font-mono text-[var(--primary)] font-semibold">[CMD LOG]</span><span>${msg}</span>`;
+    }
+
+    function renderIndustryChips() {
+      document.getElementById("industry-filters").innerHTML = INDUSTRIES.map(ind => {
+        const active = state.industry === ind;
+        return `<button onclick="setIndustry('${ind}')" class="px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }">${ind}</button>`;
+      }).join("");
+    }
+
+    function renderCountryQuickStrip(filtered) {
+      const strip = document.getElementById("country-quick-strip");
+      const counts = {};
+      for (const inc of filtered) counts[inc.country] = (counts[inc.country] || 0) + 1;
+      const codes = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      if (codes.length === 0) {
+        strip.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">No matching hotspots</span>`;
+        return;
+      }
+      strip.innerHTML = codes.map(code => {
+        const meta = COUNTRIES[code] || { flag: "🏳️" };
+        const active = state.selectedCountry === code;
+        return `<button onclick="selectCountry('${code}', true)" class="text-xs px-2 py-1 rounded-md border transition cursor-pointer flex items-center gap-1 shrink-0 ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold"
+            : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+        }"><span>${meta.flag}</span><span>${code}</span><span class="opacity-75">(${counts[code]})</span></button>`;
+      }).join("");
+    }
+
+    function renderHUD() {
+      const total = state.incidents.length;
+      const mitigated = state.mitigatedIds.length;
+      const activeUnmitigated = state.incidents.filter(i => !state.mitigatedIds.includes(i.id));
+      const activeHacked = activeUnmitigated.filter(i => i.status === "Hacked").length;
+      const activePotential = activeUnmitigated.filter(i => i.status === "Potential Hack").length;
+
+      document.getElementById("player-rank").textContent = getRank(state.xp);
+      document.getElementById("player-xp").textContent = `${state.xp.toLocaleString()} XP`;
+      document.getElementById("mitigated-count").textContent = `${mitigated} / ${total}`;
+      document.getElementById("stats-hacked").innerHTML = `Hacked: <strong class="text-[var(--error)]">${activeHacked}</strong>`;
+      document.getElementById("stats-potential").innerHTML = `Potential: <strong class="text-[var(--warning)]">${activePotential}</strong>`;
+
+      const defcon = document.getElementById("defcon-badge");
+      if (activeUnmitigated.length >= 14) {
+        defcon.textContent = "DEFCON 2 · CRITICAL";
+        defcon.style.color = "var(--error)"; defcon.style.borderColor = "var(--error)";
+        defcon.style.background = "color-mix(in srgb, var(--error) 14%, transparent)";
+      } else if (activeUnmitigated.length >= 7) {
+        defcon.textContent = "DEFCON 3 · ELEVATED";
+        defcon.style.color = "var(--warning)"; defcon.style.borderColor = "var(--warning)";
+        defcon.style.background = "color-mix(in srgb, var(--warning) 14%, transparent)";
+      } else {
+        defcon.textContent = "DEFCON 4 · GUARDED";
+        defcon.style.color = "var(--success)"; defcon.style.borderColor = "var(--success)";
+        defcon.style.background = "color-mix(in srgb, var(--success) 14%, transparent)";
+      }
+    }
+
+    function renderDossier(filtered) {
+      const list = state.selectedCountry ? filtered.filter(i => i.country === state.selectedCountry) : filtered;
+      const clearBtn = document.getElementById("clear-country-btn");
+
+      if (state.selectedCountry && COUNTRIES[state.selectedCountry]) {
+        const meta = COUNTRIES[state.selectedCountry];
+        document.getElementById("dossier-flag").textContent = meta.flag;
+        document.getElementById("dossier-title").textContent = `${meta.name} Threat Dossier`;
+        document.getElementById("dossier-subtitle").textContent = `Showing ${list.length} verified report(s) in ${meta.name}.`;
+        clearBtn.classList.remove("hidden");
+      } else {
+        document.getElementById("dossier-flag").textContent = "🌐";
+        document.getElementById("dossier-title").textContent = "Global Priority Feed";
+        document.getElementById("dossier-subtitle").textContent = "Click any 3D beacon on Earth to isolate that country's incident list.";
+        clearBtn.classList.add("hidden");
+      }
+
+      document.getElementById("m-total").textContent = list.length;
+      document.getElementById("m-hacked").textContent = list.filter(i => i.status === "Hacked").length;
+      document.getElementById("m-potential").textContent = list.filter(i => i.status === "Potential Hack").length;
+
+      const container = document.getElementById("incident-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-lg">No incidents match the current filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(inc => {
+        const isMitigated = state.mitigatedIds.includes(inc.id);
+        const meta = COUNTRIES[inc.country] || { name: inc.country, flag: "🏳️" };
+        const isHacked = inc.status === "Hacked";
+        const statusColor = isMitigated ? "var(--success)" : (isHacked ? "var(--error)" : "var(--warning)");
+        const statusLabel = isMitigated ? "MITIGATED" : inc.status.toUpperCase();
+
+        return `
+          <article class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-2 transition ${isMitigated ? "opacity-70" : ""}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full border" style="color: ${statusColor}; border-color: ${statusColor}; background: color-mix(in srgb, ${statusColor} 12%, transparent);">${statusLabel}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${inc.sector === "Government" ? "🏛️ Gov" : "🏢 Private"}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${inc.industry}</span>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0 tabular-nums">${inc.date}</span>
+            </div>
+            <div>
+              <button onclick="selectCountry('${inc.country}', true)" class="text-xs font-bold text-[var(--foreground)] hover:text-[var(--primary)] flex items-center gap-1.5 text-left cursor-pointer">
+                <span>${meta.flag}</span><span>${inc.org}</span>
+              </button>
+              <div class="text-xs font-semibold text-[var(--primary)] mt-0.5">${inc.headline}</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${inc.summary}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--card-border)]">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">Source: <strong class="text-[var(--foreground)]">${inc.source}</strong></span>
+              ${
+                isMitigated
+                  ? `<span class="text-xs font-semibold text-[var(--success)]">✓ Secured</span>`
+                  : `<button onclick="mitigateIncident('${inc.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                      ${isHacked ? "Contain Breach (+120 XP)" : "Deploy AI Shield (+150 XP)"}
+                    </button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function refreshUI() {
+      filteredCache = getFilteredIncidents();
+      renderIndustryChips();
+      renderCountryQuickStrip(filteredCache);
+      renderHUD();
+      renderDossier(filteredCache);
+    }
+
+    updateThemePalette();
+    loadLiveFeed();
+    requestAnimationFrame(drawGlobeFrame);
+  </script>
+</body>
+</html>
