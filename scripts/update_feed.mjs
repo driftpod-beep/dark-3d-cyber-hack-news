@@ -28,7 +28,6 @@ async function main() {
   const kev = await res.json();
   const vulns = Array.isArray(kev.vulnerabilities) ? kev.vulnerabilities : [];
 
-  // Sort newest dateAdded first and inspect top 8
   vulns.sort((a, b) => String(b.dateAdded).localeCompare(String(a.dateAdded)));
   const recent = vulns.slice(0, 8);
 
@@ -36,7 +35,6 @@ async function main() {
   for (const v of recent) {
     const id = `cisa-${v.cveID.toLowerCase()}`;
     if (existingIds.has(id)) continue;
-    // Only add items from the past 7 days
     const ageMs = Date.now() - new Date(`${v.dateAdded}T00:00:00Z`).getTime();
     if (Number.isFinite(ageMs) && ageMs > 7 * 86400 * 1000) continue;
 
@@ -51,15 +49,18 @@ async function main() {
       severity: v.knownRansomwareCampaignUse === 'Known' ? 'Critical' : 'High',
       source: 'CISA KEV Daily Auto-Sync',
       headline: `Active exploitation flagged: ${v.vulnerabilityName}`,
-      summary: `${v.shortDescription} Required action: ${v.requiredAction} (Due: ${v.dueDate}).`
+      summary: `${v.shortDescription} Required action: ${v.requiredAction} (Due: ${v.dueDate}).`,
+      defenseModel: 'Gov CERT',
+      protector: `U.S. CISA KEV Directive + ${v.vendorProject} Vendor Patch Advisory`,
+      machineStack: `${v.vendorProject} ${v.product} (${v.cveID})`,
+      mitre: v.knownRansomwareCampaignUse === 'Known' ? 'T1486 · Ransomware Exploit' : 'T1190 · Active Exploitation'
     });
     existingIds.add(id);
     added++;
   }
 
-  // Keep feed sorted newest first, bounded to 40 items
   feed.incidents.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  feed.incidents = feed.incidents.slice(0, 40);
+  feed.incidents = feed.incidents.slice(0, 50);
   feed.updatedAt = new Date().toISOString().slice(0, 10);
 
   await fs.writeFile(DATA_PATH, JSON.stringify(feed, null, 2) + '\n', 'utf8');

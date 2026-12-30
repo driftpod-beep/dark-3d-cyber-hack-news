@@ -1,25 +1,120 @@
 {
   "updatedAt": "2026-12-30",
   "countries": {
-    "HKG": { "name": "Hong Kong", "flag": "🇭🇰", "lat": 22.3, "lon": 114.2 },
-    "USA": { "name": "United States", "flag": "🇺🇸", "lat": 38.9, "lon": -95.0 },
-    "TWN": { "name": "Taiwan", "flag": "🇹🇼", "lat": 23.7, "lon": 121.0 },
-    "TGO": { "name": "Togo", "flag": "🇹🇬", "lat": 6.1, "lon": 1.2 },
-    "KOR": { "name": "South Korea", "flag": "🇰🇷", "lat": 36.5, "lon": 127.8 },
-    "SGP": { "name": "Singapore", "flag": "🇸🇬", "lat": 1.35, "lon": 103.8 },
-    "DEU": { "name": "Germany", "flag": "🇩🇪", "lat": 51.2, "lon": 10.4 },
-    "FRA": { "name": "France", "flag": "🇫🇷", "lat": 46.6, "lon": 2.2 },
-    "ITA": { "name": "Italy", "flag": "🇮🇹", "lat": 42.5, "lon": 12.5 },
-    "SVK": { "name": "Slovakia", "flag": "🇸🇰", "lat": 48.7, "lon": 19.7 },
-    "UZB": { "name": "Uzbekistan", "flag": "🇺🇿", "lat": 41.3, "lon": 64.6 },
-    "JPN": { "name": "Japan", "flag": "🇯🇵", "lat": 36.2, "lon": 138.5 },
-    "CHN": { "name": "China", "flag": "🇨🇳", "lat": 34.5, "lon": 106.0 },
-    "GBR": { "name": "United Kingdom", "flag": "🇬🇧", "lat": 52.5, "lon": -1.5 },
-    "PRT": { "name": "Portugal", "flag": "🇵🇹", "lat": 39.4, "lon": -8.2 },
-    "NZL": { "name": "New Zealand", "flag": "🇳🇿", "lat": -41.3, "lon": 174.8 },
-    "AUS": { "name": "Australia", "flag": "🇦🇺", "lat": -27.0, "lon": 135.0 },
-    "CAN": { "name": "Canada", "flag": "🇨🇦", "lat": 52.0, "lon": -102.0 },
-    "IND": { "name": "India", "flag": "🇮🇳", "lat": 17.4, "lon": 78.5 }
+    "HKG": {
+      "name": "Hong Kong",
+      "flag": "\ud83c\udded\ud83c\uddf0",
+      "lat": 22.3,
+      "lon": 114.2
+    },
+    "USA": {
+      "name": "United States",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "lat": 38.9,
+      "lon": -95.0
+    },
+    "TWN": {
+      "name": "Taiwan",
+      "flag": "\ud83c\uddf9\ud83c\uddfc",
+      "lat": 23.7,
+      "lon": 121.0
+    },
+    "TGO": {
+      "name": "Togo",
+      "flag": "\ud83c\uddf9\ud83c\uddec",
+      "lat": 6.1,
+      "lon": 1.2
+    },
+    "KOR": {
+      "name": "South Korea",
+      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "lat": 36.5,
+      "lon": 127.8
+    },
+    "SGP": {
+      "name": "Singapore",
+      "flag": "\ud83c\uddf8\ud83c\uddec",
+      "lat": 1.35,
+      "lon": 103.8
+    },
+    "DEU": {
+      "name": "Germany",
+      "flag": "\ud83c\udde9\ud83c\uddea",
+      "lat": 51.2,
+      "lon": 10.4
+    },
+    "FRA": {
+      "name": "France",
+      "flag": "\ud83c\uddeb\ud83c\uddf7",
+      "lat": 46.6,
+      "lon": 2.2
+    },
+    "ITA": {
+      "name": "Italy",
+      "flag": "\ud83c\uddee\ud83c\uddf9",
+      "lat": 42.5,
+      "lon": 12.5
+    },
+    "SVK": {
+      "name": "Slovakia",
+      "flag": "\ud83c\uddf8\ud83c\uddf0",
+      "lat": 48.7,
+      "lon": 19.7
+    },
+    "UZB": {
+      "name": "Uzbekistan",
+      "flag": "\ud83c\uddfa\ud83c\uddff",
+      "lat": 41.3,
+      "lon": 64.6
+    },
+    "JPN": {
+      "name": "Japan",
+      "flag": "\ud83c\uddef\ud83c\uddf5",
+      "lat": 36.2,
+      "lon": 138.5
+    },
+    "CHN": {
+      "name": "China",
+      "flag": "\ud83c\udde8\ud83c\uddf3",
+      "lat": 34.5,
+      "lon": 106.0
+    },
+    "GBR": {
+      "name": "United Kingdom",
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "lat": 52.5,
+      "lon": -1.5
+    },
+    "PRT": {
+      "name": "Portugal",
+      "flag": "\ud83c\uddf5\ud83c\uddf9",
+      "lat": 39.4,
+      "lon": -8.2
+    },
+    "NZL": {
+      "name": "New Zealand",
+      "flag": "\ud83c\uddf3\ud83c\uddff",
+      "lat": -41.3,
+      "lon": 174.8
+    },
+    "AUS": {
+      "name": "Australia",
+      "flag": "\ud83c\udde6\ud83c\uddfa",
+      "lat": -27.0,
+      "lon": 135.0
+    },
+    "CAN": {
+      "name": "Canada",
+      "flag": "\ud83c\udde8\ud83c\udde6",
+      "lat": 52.0,
+      "lon": -102.0
+    },
+    "IND": {
+      "name": "India",
+      "flag": "\ud83c\uddee\ud83c\uddf3",
+      "lat": 17.4,
+      "lon": 78.5
+    }
   },
   "incidents": [
     {
@@ -33,7 +128,11 @@
       "severity": "Critical",
       "source": "The Guardian / Bitdefender / AP",
       "headline": "Hackers stole code behind two Gemini 4 models in Christmas cyberattack",
-      "summary": "Google confirmed an attacker exploited an employee-credential vulnerability on Dec 24-25 to copy model code from a standalone cloud testing environment hosting Gemini 4 Hydrogen and Carbon; no customer or user data was exposed."
+      "summary": "Google confirmed an attacker exploited an employee-credential vulnerability on Dec 24-25 to copy model code from a standalone cloud testing environment hosting Gemini 4 Hydrogen and Carbon; no customer or user data was exposed.",
+      "defenseModel": "In-House SOC",
+      "protector": "Google Cloud SecOps & Internal Incident Response (+ Law Enforcement)",
+      "machineStack": "Standalone Cloud AI Testing Cluster (Employee IAM Credential)",
+      "mitre": "T1078 \u00b7 Valid Accounts"
     },
     {
       "id": "20261230-twn-mydata",
@@ -46,7 +145,11 @@
       "severity": "Critical",
       "source": "Focus Taiwan / PlayCISO",
       "headline": "MyData government portal breach exposed 458,986 households' registration records",
-      "summary": "Taiwan's Ministry of Digital Affairs apologized after an attacker bypassed a MyData login program to access household registration and national ID data for ~4.6% of households; an online lookup tool launched Dec 30."
+      "summary": "Taiwan's Ministry of Digital Affairs apologized after an attacker bypassed a MyData login program to access household registration and national ID data for ~4.6% of households; an online lookup tool launched Dec 30.",
+      "defenseModel": "Gov CERT",
+      "protector": "Taiwan Ministry of Digital Affairs (MODA) & National Cyber Security Team",
+      "machineStack": "MyData Citizen Identity Portal (Login Verification Program)",
+      "mitre": "T1190 \u00b7 Exploit Public App"
     },
     {
       "id": "20261230-tgo-boad",
@@ -59,7 +162,11 @@
       "severity": "High",
       "source": "Africa Sustainability Matters",
       "headline": "West African Development Bank confirmed Christmas Eve ransomware attack",
-      "summary": "Lome-based regional multilateral lender BOAD confirmed a Dec 24 ransomware attack as West African banking regulators moved to tighten regional financial cybersecurity rules."
+      "summary": "Lome-based regional multilateral lender BOAD confirmed a Dec 24 ransomware attack as West African banking regulators moved to tighten regional financial cybersecurity rules.",
+      "defenseModel": "In-House + Regulator",
+      "protector": "BOAD Internal IT Security & WAMU Banking Commission Oversight",
+      "machineStack": "Regional Development Bank Enterprise IT & File Servers",
+      "mitre": "T1486 \u00b7 Ransomware Impact"
     },
     {
       "id": "20261230-deu-phoenix-contact",
@@ -72,7 +179,11 @@
       "severity": "High",
       "source": "PlayCISO / Company Notice",
       "headline": "Industrial automation maker shut down IT systems after Dec 26 data-theft attack",
-      "summary": "German industrial automation and grid-equipment manufacturer Phoenix Contact confirmed data was stolen on Dec 26 in suspected ransomware preparations, shutting down IT systems as a precaution."
+      "summary": "German industrial automation and grid-equipment manufacturer Phoenix Contact confirmed data was stolen on Dec 26 in suspected ransomware preparations, shutting down IT systems as a precaution.",
+      "defenseModel": "In-House + Vendor IR",
+      "protector": "Phoenix Contact CERT & External Forensics Specialists",
+      "machineStack": "Corporate IT Network & ERP (Isolated Before OT/ICS Spread)",
+      "mitre": "T1486 \u00b7 Pre-Ransomware Exfil"
     },
     {
       "id": "20261230-hkg-hkma",
@@ -85,7 +196,11 @@
       "severity": "High",
       "source": "HKMA Official Release",
       "headline": "HKMA unveils AI-vs-AI cyber defence guides for 500+ financial & insurance firms",
-      "summary": "On Dec 30, HKMA's Joint Task Force released the Practice Guide for Addressing AI-driven Cyber Risks and AI Cyber Defence Use Cases Catalogue across banking, insurance, and capital markets."
+      "summary": "On Dec 30, HKMA's Joint Task Force released the Practice Guide for Addressing AI-driven Cyber Risks and AI Cyber Defence Use Cases Catalogue across banking, insurance, and capital markets.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "HKMA Joint Task Force + Bank SOCs (GenA.I. Sandbox++ Cyber Track)",
+      "machineStack": "AI-vs-AI Automated Threat Detection & Core Banking Gateways",
+      "mitre": "T1588 \u00b7 AI Capability Defense"
     },
     {
       "id": "20261230-usa-cisa-kev",
@@ -98,7 +213,11 @@
       "severity": "Critical",
       "source": "CISA KEV Catalog",
       "headline": "CISA flags active exploitation of SonicWall SMA1000, GLPI, CAREL & Rocket flaws",
-      "summary": "CISA added multiple actively exploited enterprise VPN, terminal emulator, and IT asset management flaws to its Known Exploited Vulnerabilities catalog on Dec 29-30, mandating rapid patching."
+      "summary": "CISA added multiple actively exploited enterprise VPN, terminal emulator, and IT asset management flaws to its Known Exploited Vulnerabilities catalog on Dec 29-30, mandating rapid patching.",
+      "defenseModel": "Gov CERT",
+      "protector": "U.S. CISA Threat Hunting & Federal/Enterprise Patch Teams",
+      "machineStack": "SonicWall SMA1000 VPN, GLPI Asset Server, CAREL & Rocket RTE Web",
+      "mitre": "T1190 \u00b7 Edge Appliance Exploit"
     },
     {
       "id": "20261230-sgp-csa",
@@ -111,7 +230,11 @@
       "severity": "High",
       "source": "Straits Times / CSA",
       "headline": "5.3 million cyberthreats targeting Singapore's financial sector blocked in 30 days",
-      "summary": "Police, CSA Singapore, and threat telemetry warned of heightened December financial-sector targeting alongside unauthorized fund-transfer waves across Asia-Pacific."
+      "summary": "Police, CSA Singapore, and threat telemetry warned of heightened December financial-sector targeting alongside unauthorized fund-transfer waves across Asia-Pacific.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "CSA Singapore, Police & Fortinet Automated Threat Telemetry",
+      "machineStack": "Automated Perimeter Firewalls, WAF & Real-Time Bank Fraud Filters",
+      "mitre": "T1595 \u00b7 Automated Scanning"
     },
     {
       "id": "20261229-usa-citrix-cem",
@@ -124,7 +247,11 @@
       "severity": "Critical",
       "source": "BleepingComputer / SecurityWeek",
       "headline": "Attackers breached Citrix CEM production cloud via Apache Axis flaw (CVE-2026-90436)",
-      "summary": "Citrix disclosed an intruder accessed its production device-management cloud on Dec 24 and copied customer data; the service was rebuilt on clean servers and all cloud customers were urged to rotate API keys and tokens."
+      "summary": "Citrix disclosed an intruder accessed its production device-management cloud on Dec 24 and copied customer data; the service was rebuilt on clean servers and all cloud customers were urged to rotate API keys and tokens.",
+      "defenseModel": "In-House SOC",
+      "protector": "Citrix Cloud Security Engineering (Clean-Server Rebuild)",
+      "machineStack": "Citrix Endpoint Management Cloud (Apache Axis 1.4 / CVE-2026-90436)",
+      "mitre": "T1190 \u00b7 Exploit Public App"
     },
     {
       "id": "20261229-kor-banks-ai",
@@ -137,7 +264,11 @@
       "severity": "Critical",
       "source": "Bank of Korea / FSC / CrowdStrike",
       "headline": "Attackers abused AI coding & pen-test tools (Claude Code, ARTEX, DeepSeek) to hit banks",
-      "summary": "Bank of Korea confirmed AI-powered tools automated vulnerability discovery across financial firms—breaching 68,000 records at up to 9 banks and moving $4.62M across 8 unauthorized transfer cases."
+      "summary": "Bank of Korea confirmed AI-powered tools automated vulnerability discovery across financial firms\u2014breaching 68,000 records at up to 9 banks and moving $4.62M across 8 unauthorized transfer cases.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "CrowdStrike Threat Analysis + Bank of Korea & FSC Financial SOC",
+      "machineStack": "Corporate E-Finance Auth Gateways (Probed by ARTEX / LLM Scripts)",
+      "mitre": "T1592 \u00b7 AI Vuln Automation"
     },
     {
       "id": "20261229-sgp-maybank",
@@ -150,7 +281,11 @@
       "severity": "High",
       "source": "Business Times SG / Regional Reports",
       "headline": "Web banking suspended after cyberattack stole ~S$227,000 across 138 accounts",
-      "summary": "Detected Dec 24 via unusual transaction patterns affecting ~1,160 customers (138 confirmed unauthorized transfer victims); Maybank suspended Maybank2u SG web access on Dec 25 and hardened outgoing transfer checks."
+      "summary": "Detected Dec 24 via unusual transaction patterns affecting ~1,160 customers (138 confirmed unauthorized transfer victims); Maybank suspended Maybank2u SG web access on Dec 25 and hardened outgoing transfer checks.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "Maybank Fraud Anomaly Engine & In-House Banking SOC",
+      "machineStack": "Maybank2u SG Web Banking Platform & Outgoing Transfer Gateway",
+      "mitre": "T1078 \u00b7 Account Takeover"
     },
     {
       "id": "20261229-usa-wyoming",
@@ -163,7 +298,11 @@
       "severity": "Critical",
       "source": "BleepingComputer / Wyoming ETS",
       "headline": "Wyoming declared state of emergency after flood of cyberattacks on state systems",
-      "summary": "Wyoming declared a cyber state of emergency on Dec 29 and activated 24/7 threat hunting and financial account safeguards across state networks following a wave of attacks."
+      "summary": "Wyoming declared a cyber state of emergency on Dec 29 and activated 24/7 threat hunting and financial account safeguards across state networks following a wave of attacks.",
+      "defenseModel": "Gov CERT",
+      "protector": "Wyoming Enterprise Technology Services (ETS) 24/7 Threat Hunters",
+      "machineStack": "State Government Core Network & Treasury Payment Safeguards",
+      "mitre": "T1498 \u00b7 Multi-Vector Flood"
     },
     {
       "id": "20261229-kor-lg-energy",
@@ -176,7 +315,11 @@
       "severity": "High",
       "source": "MM Research / Regional Disclosure",
       "headline": "Employee portal credential exposure halted 15 global battery plants temporarily",
-      "summary": "Signs of employee portal ID exposure across four LG affiliates prompted LG Energy Solution to temporarily suspend production across 15 battery manufacturing facilities worldwide."
+      "summary": "Signs of employee portal ID exposure across four LG affiliates prompted LG Energy Solution to temporarily suspend production across 15 battery manufacturing facilities worldwide.",
+      "defenseModel": "In-House SOC",
+      "protector": "LG Group Corporate CERT & Plant OT Isolation Teams",
+      "machineStack": "Employee SSO Portal & 15 Global Battery Plant MES Networks",
+      "mitre": "T1078 \u00b7 Valid Accounts"
     },
     {
       "id": "20261229-sgp-pools",
@@ -189,7 +332,11 @@
       "severity": "High",
       "source": "Singapore Pools Advisory",
       "headline": "Cyberattack compromised identity-verification data of ~494,000 customers",
-      "summary": "Contained Dec 26 intrusion accessed KYC registration data (names, IDs, addresses) of ~494,000 non-Singpass customers; email advisories issued Dec 30 with no betting balances affected."
+      "summary": "Contained Dec 26 intrusion accessed KYC registration data (names, IDs, addresses) of ~494,000 non-Singpass customers; email advisories issued Dec 30 with no betting balances affected.",
+      "defenseModel": "In-House + Gov CERT",
+      "protector": "Singapore Pools IT Security + CSA Singapore & PDPC",
+      "machineStack": "Non-Singpass KYC Account Registration & ID Verification Server",
+      "mitre": "T1213 \u00b7 Identity Data Repo"
     },
     {
       "id": "20261229-deu-springer",
@@ -202,7 +349,11 @@
       "severity": "High",
       "source": "BleepingComputer / Springer Nature",
       "headline": "Christmas Eve cyberattack knocked Nature & 1,000+ journal submission systems offline",
-      "summary": "Detected Dec 24, the incident forced SpringerLink, Nature, and peer-review platform SNAPP offline for five days; reading access began phased restoration on Dec 29 while submissions remained paused."
+      "summary": "Detected Dec 24, the incident forced SpringerLink, Nature, and peer-review platform SNAPP offline for five days; reading access began phased restoration on Dec 29 while submissions remained paused.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "External Cybersecurity IR Specialists + Springer In-House Ops",
+      "machineStack": "CDN Edge, SpringerLink & SNAPP Peer-Review Cloud Platform",
+      "mitre": "T1489 \u00b7 Service Stop / Outage"
     },
     {
       "id": "20261228-fra-mistral",
@@ -215,7 +366,11 @@
       "severity": "High",
       "source": "BleepingComputer / The Hacker News",
       "headline": "Intruder breached Mistral AI Vibe sandboxes; users urged to rotate credentials",
-      "summary": "Paris-based Mistral AI notified Vibe sandbox users on Dec 28 to rotate API keys and secrets after detecting unauthorized access where exposure of customer code and credentials was under investigation."
+      "summary": "Paris-based Mistral AI notified Vibe sandbox users on Dec 28 to rotate API keys and secrets after detecting unauthorized access where exposure of customer code and credentials was under investigation.",
+      "defenseModel": "In-House SOC",
+      "protector": "Mistral AI Platform Security & Cloud Isolation Engineers",
+      "machineStack": "Mistral Vibe Code Execution Sandboxes & Customer Secret Store",
+      "mitre": "T1611 \u00b7 Sandbox Intrusion"
     },
     {
       "id": "20261228-jpn-mynumber",
@@ -228,7 +383,11 @@
       "severity": "Critical",
       "source": "BleepingComputer / Nikkei Asia",
       "headline": "Online municipal & company portals suspended into January; ~300,000 possible leaks",
-      "summary": "Japan's Digital Agency reported unauthorized external access to online application systems behind My Number Portal, potentially exposing ~300,000 people's details including ~9,000 My Number IDs and ~11,000 bank account numbers."
+      "summary": "Japan's Digital Agency reported unauthorized external access to online application systems behind My Number Portal, potentially exposing ~300,000 people's details including ~9,000 My Number IDs and ~11,000 bank account numbers.",
+      "defenseModel": "Gov CERT",
+      "protector": "Japan Digital Agency Security Ops & NISC",
+      "machineStack": "Municipal Online Form & Company One-Stop Application Backend",
+      "mitre": "T1190 \u00b7 Exploit Public App"
     },
     {
       "id": "20261228-deu-cleverreach",
@@ -241,7 +400,11 @@
       "severity": "High",
       "source": "PlayCISO / German Trade Notices",
       "headline": "Zero-day intrusion exposed customer DKIM signing keys and CRM OAuth tokens",
-      "summary": "German email provider CleverReach disclosed a Dec 22 intrusion via a previously unknown flaw, urging enterprise senders to immediately replace domain DKIM keys and reconnect shop/CRM OAuth tokens."
+      "summary": "German email provider CleverReach disclosed a Dec 22 intrusion via a previously unknown flaw, urging enterprise senders to immediately replace domain DKIM keys and reconnect shop/CRM OAuth tokens.",
+      "defenseModel": "In-House SOC",
+      "protector": "CleverReach Infrastructure Security & Token Revocation Automation",
+      "machineStack": "Email Delivery Engine, Domain DKIM Keys & Shop/CRM OAuth Links",
+      "mitre": "T1528 \u00b7 Steal App Access Token"
     },
     {
       "id": "20261228-uzb-caravancrawler",
@@ -254,7 +417,11 @@
       "severity": "Critical",
       "source": "Group-IB Research",
       "headline": "Autonomous AI agents refused password-stuffing order, then hacked Exchange in 16h",
-      "summary": "Group-IB's Dec 28 CaravanCrawler report revealed an attacker's AI agents declined stolen-password testing on bank/gov sites as 'unauthorized,' then pivoted to breach Microsoft Exchange servers."
+      "summary": "Group-IB's Dec 28 CaravanCrawler report revealed an attacker's AI agents declined stolen-password testing on bank/gov sites as 'unauthorized,' then pivoted to breach Microsoft Exchange servers.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "Group-IB Threat Intelligence & Regional CERT Responders",
+      "machineStack": "On-Premises Microsoft Exchange Email Servers (Autonomous AI Pivot)",
+      "mitre": "T1190 \u00b7 Exchange Exploitation"
     },
     {
       "id": "20261228-usa-adalflow",
@@ -267,7 +434,11 @@
       "severity": "High",
       "source": "SC Media Threat Brief",
       "headline": "Software supply-chain attack targeted AdalFlow Python LLM-agent library",
-      "summary": "Security researchers disclosed a supply-chain compromise on Dec 28 targeting engineers building autonomous agent workflows with the AdalFlow Python package."
+      "summary": "Security researchers disclosed a supply-chain compromise on Dec 28 targeting engineers building autonomous agent workflows with the AdalFlow Python package.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "Open-Source Package Scanners & Maintainer Security Audit",
+      "machineStack": "Python Package Index / AdalFlow LLM Agent Dependency Tree",
+      "mitre": "T1195 \u00b7 Supply Chain Attack"
     },
     {
       "id": "20261228-jpn-mmresearch",
@@ -280,7 +451,11 @@
       "severity": "High",
       "source": "MM Research Institute / Keitai Watch",
       "headline": "Japan 2026 breaches surged 18x to 874.9M records; CGWORLD & Imizu hit in Dec",
-      "summary": "Dec 28 report counted 874.9M exposed records across Japan in 2026 (including 3.74M card records), alongside Dec attacks on CGWORLD (Dec 28) and Imizu Cable Network (32,905 subscriber/bank records)."
+      "summary": "Dec 28 report counted 874.9M exposed records across Japan in 2026 (including 3.74M card records), alongside Dec attacks on CGWORLD (Dec 28) and Imizu Cable Network (32,905 subscriber/bank records).",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "Outsourced Japanese MSSPs & Regional Forensics Teams",
+      "machineStack": "Subscriber Billing DBs, Customer Portals & Outsourced Vendor Clouds",
+      "mitre": "T1199 \u00b7 Trusted Relationship"
     },
     {
       "id": "20261227-gbr-vodafone",
@@ -293,7 +468,11 @@
       "severity": "High",
       "source": "BleepingComputer / SC Media",
       "headline": "Data breach exposed bank account & partial card details of <25,000 UK customers",
-      "summary": "Vodafone confirmed unauthorized third-party access discovered Dec 22 affecting fewer than 25,000 UK customers, potentially exposing contact info, bank account numbers, sort codes, and partial card details."
+      "summary": "Vodafone confirmed unauthorized third-party access discovered Dec 22 affecting fewer than 25,000 UK customers, potentially exposing contact info, bank account numbers, sort codes, and partial card details.",
+      "defenseModel": "In-House SOC",
+      "protector": "Vodafone UK Cyber Defence Centre (Immediate System Isolation)",
+      "machineStack": "UK Customer Account & Billing Database (<25k Profiles)",
+      "mitre": "T1213 \u00b7 Customer Data Repo"
     },
     {
       "id": "20261227-chn-payments",
@@ -306,7 +485,11 @@
       "severity": "High",
       "source": "TechCrunch Asia Cyber Alert",
       "headline": "Suspected AI-assisted cyberattack probed payment sector amid APAC year-end surge",
-      "summary": "Asia-Pacific ended 2026 on heightened alert following a suspected AI-assisted intrusion targeting payment ecosystems as machine-speed scripts cut patching windows below 24 hours."
+      "summary": "Asia-Pacific ended 2026 on heightened alert following a suspected AI-assisted intrusion targeting payment ecosystems as machine-speed scripts cut patching windows below 24 hours.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "Payment Clearing SOCs & Automated Transaction Circuit-Breakers",
+      "machineStack": "Real-Time Payment Clearing APIs & Sub-24h Patch Automation",
+      "mitre": "T1595 \u00b7 AI Recon & Probing"
     },
     {
       "id": "20261226-ita-nexi",
@@ -319,7 +502,11 @@
       "severity": "Critical",
       "source": "The Hacker News / SC Media",
       "headline": "Payment processor confirmed card data & some CVVs stolen from ~42,000 transactions",
-      "summary": "Italian payment giant Nexi clarified on Dec 25-26 that attackers stole payment card details (including CVV codes in a limited subset) across roughly 42,000 transactions before containment."
+      "summary": "Italian payment giant Nexi clarified on Dec 25-26 that attackers stole payment card details (including CVV codes in a limited subset) across roughly 42,000 transactions before containment.",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "Nexi Anti-Fraud Monitoring + 3DS Biometric SCA & Italian DPA",
+      "machineStack": "Card Transaction Processing Node (~42k Txns / Partial CVV)",
+      "mitre": "T1005 \u00b7 Payment Card Data"
     },
     {
       "id": "20261226-can-rogers",
@@ -332,7 +519,11 @@
       "severity": "High",
       "source": "BNN Bloomberg / Global News",
       "headline": "Canadian telecom giant warned customer account data may have been accessed",
-      "summary": "Rogers disclosed a late-December cybersecurity incident potentially exposing internet and TV customer account details, while confirming no banking or credit-card data was compromised."
+      "summary": "Rogers disclosed a late-December cybersecurity incident potentially exposing internet and TV customer account details, while confirming no banking or credit-card data was compromised.",
+      "defenseModel": "In-House SOC",
+      "protector": "Rogers Cyber Security Operations & Privacy Commissioner Notice",
+      "machineStack": "Internet & TV Customer Account Management System",
+      "mitre": "T1078 \u00b7 Unauthorized Access"
     },
     {
       "id": "20261225-usa-principal-banks",
@@ -345,7 +536,11 @@
       "severity": "Critical",
       "source": "Financial Times / Dealroom",
       "headline": "Principal Financial hit by 12-day shutdown as Q4 AI-assisted bank attacks jump 5-10x",
-      "summary": "Roughly 90% of 2026's AI-assisted financial attacks occurred in Q4; Fed officials also warned third-party customer AI agents holding bank logins could accelerate machine-speed bank runs."
+      "summary": "Roughly 90% of 2026's AI-assisted financial attacks occurred in Q4; Fed officials also warned third-party customer AI agents holding bank logins could accelerate machine-speed bank runs.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "CrowdStrike / Mandiant / Microsoft IR + Internal Bank AI (Mythos)",
+      "machineStack": "Insurance & Core Banking External Interfaces + Customer AI Agents",
+      "mitre": "T1499 \u00b7 Endpoint/Service DoS"
     },
     {
       "id": "20261225-gbr-stanchart",
@@ -358,12 +553,16 @@
       "severity": "High",
       "source": "Dealroom / UK DCMS",
       "headline": "Two-day operational outage reported amid Q4 wave of AI-assisted banking intrusions",
-      "summary": "Standard Chartered experienced a two-day disruption during the late-2026 surge in automated financial attacks while UK DCMS urged enterprise zero-trust hardening."
+      "summary": "Standard Chartered experienced a two-day disruption during the late-2026 surge in automated financial attacks while UK DCMS urged enterprise zero-trust hardening.",
+      "defenseModel": "In-House SOC",
+      "protector": "Standard Chartered Global Cyber Defence & UK NCSC / DCMS Guidance",
+      "machineStack": "Global Banking Service Gateways & Zero-Trust Access Layer",
+      "mitre": "T1499 \u00b7 Service Disruption"
     },
     {
       "id": "20261224-prt-caixa",
       "country": "PRT",
-      "org": "Caixa Geral de Depósitos",
+      "org": "Caixa Geral de Dep\u00f3sitos",
       "sector": "Government",
       "industry": "Financial",
       "date": "2026-12-24",
@@ -371,7 +570,11 @@
       "severity": "Critical",
       "source": "European Financial CERT Reports",
       "headline": "Cyberattack cut 2.6 million customers off online & mobile banking for four days",
-      "summary": "Portugal's largest state-owned bank suffered a four-day digital banking blackout starting Dec 24 as national cybersecurity authorities raised Portugal's threat posture."
+      "summary": "Portugal's largest state-owned bank suffered a four-day digital banking blackout starting Dec 24 as national cybersecurity authorities raised Portugal's threat posture.",
+      "defenseModel": "Gov CERT",
+      "protector": "Caixa SOC + Portugal National Cybersecurity Centre (CNCS)",
+      "machineStack": "Mobile & Web Retail Banking Gateways (2.6M Customer Accounts)",
+      "mitre": "T1498 \u00b7 Network/App Blackout"
     },
     {
       "id": "20261224-sgp-nhg",
@@ -384,7 +587,11 @@
       "severity": "Critical",
       "source": "CNA / BleepingComputer",
       "headline": "Personal data of ~1.1M individuals accessed in NHG Health CRM breach; brokerages hit",
-      "summary": "Reported to CSA and PDPC on Dec 24 after ~1.1M individuals' personal data was accessed; followed early-December breach disclosures at UOB Kay Hian and Azalea Investment Management (~172k people)."
+      "summary": "Reported to CSA and PDPC on Dec 24 after ~1.1M individuals' personal data was accessed; followed early-December breach disclosures at UOB Kay Hian and Azalea Investment Management (~172k people).",
+      "defenseModel": "Gov CERT",
+      "protector": "Synapxe National HealthTech SOC + CSA Singapore",
+      "machineStack": "NHG Health CRM Platform & Brokerage Client Databases",
+      "mitre": "T1213 \u00b7 CRM Data Access"
     },
     {
       "id": "20261224-jpn-kfc",
@@ -397,7 +604,11 @@
       "severity": "High",
       "source": "BleepingComputer",
       "headline": "KFC Japan warned of data breach potentially affecting up to 17.45 million customers",
-      "summary": "Disclosed Dec 24 following Dec 18 detection, KFC Japan warned personal data of up to 17.45 million online customers and app registrants may have been leaked."
+      "summary": "Disclosed Dec 24 following Dec 18 detection, KFC Japan warned personal data of up to 17.45 million online customers and app registrants may have been leaked.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "KFC Japan IT Security & External Forensics Auditors",
+      "machineStack": "Online Ordering & Mobile App Member Database (17.45M Accounts)",
+      "mitre": "T1190 \u00b7 Web App Breach"
     },
     {
       "id": "20261224-can-alberta",
@@ -410,7 +621,11 @@
       "severity": "High",
       "source": "Alberta.ca / CityNews",
       "headline": "Provincial government issued cybersecurity incident & data-breach advisories",
-      "summary": "Alberta authorities published Dec 22-24 updates on a provincial government cybersecurity incident and data breach investigation amid heightened Canadian public-sector warnings."
+      "summary": "Alberta authorities published Dec 22-24 updates on a provincial government cybersecurity incident and data breach investigation amid heightened Canadian public-sector warnings.",
+      "defenseModel": "Gov CERT",
+      "protector": "Alberta Provincial Cyber Security Centre & CCCS",
+      "machineStack": "Provincial Government Department Networks & Public Portals",
+      "mitre": "T1078 \u00b7 Gov Network Intrusion"
     },
     {
       "id": "20261223-nzl-fmg",
@@ -423,7 +638,11 @@
       "severity": "High",
       "source": "NZ Cyber Incident Disclosure",
       "headline": "Insurer deactivated online portals after cyberattack accessed 13,000 customer files",
-      "summary": "Rural insurer FMG took online services offline on Dec 23 after unauthorized actors accessed 13,000 customer policy and claim files."
+      "summary": "Rural insurer FMG took online services offline on Dec 23 after unauthorized actors accessed 13,000 customer policy and claim files.",
+      "defenseModel": "In-House + Gov CERT",
+      "protector": "FMG Incident Response Team & NZ NCSC",
+      "machineStack": "Online Insurance Policy & Claims Customer Portal",
+      "mitre": "T1213 \u00b7 Policy File Exfil"
     },
     {
       "id": "20261223-gbr-fidelity",
@@ -436,7 +655,11 @@
       "severity": "High",
       "source": "The Record / PlayCISO",
       "headline": "UK investment platform disclosed unauthorized access to customer personal details",
-      "summary": "Fidelity International reported on Dec 23 that an unauthorized party accessed names, emails, and contact details of certain UK Personal Investing platform customers."
+      "summary": "Fidelity International reported on Dec 23 that an unauthorized party accessed names, emails, and contact details of certain UK Personal Investing platform customers.",
+      "defenseModel": "In-House SOC",
+      "protector": "Fidelity Global Cyber Security & UK FCA/ICO Notification Team",
+      "machineStack": "UK Personal Investing Customer Contact Database",
+      "mitre": "T1078 \u00b7 Unauthorized Access"
     },
     {
       "id": "20261223-usa-usps-guitarcenter",
@@ -449,7 +672,11 @@
       "severity": "High",
       "source": "BleepingComputer / Bitdefender",
       "headline": "USPS confirmed cyberattack after 'The Cabal' claim; Guitar Center breach hit ~4.4M",
-      "summary": "On Dec 22-23, USPS confirmed an intrusion after threat actors claimed data theft, while Guitar Center separately notified nearly 4.4 million customers of a contact-data breach."
+      "summary": "On Dec 22-23, USPS confirmed an intrusion after threat actors claimed data theft, while Guitar Center separately notified nearly 4.4 million customers of a contact-data breach.",
+      "defenseModel": "In-House + Gov CERT",
+      "protector": "USPS CISO / Federal Cyber Incident Team & Retail IR Counsel",
+      "machineStack": "Postal Enterprise Systems & Retail CRM Database (~4.4M Records)",
+      "mitre": "T1005 \u00b7 Data Exfiltration"
     },
     {
       "id": "20261222-aus-dickerdata",
@@ -462,7 +689,11 @@
       "severity": "High",
       "source": "BleepingComputer",
       "headline": "Attackers breached Microsoft Cloud Partner environments at IT distributor Dicker Data",
-      "summary": "Major Australian technology distributor Dicker Data disclosed on Dec 22 that hackers compromised credentials to access Microsoft Cloud Partner reseller environments."
+      "summary": "Major Australian technology distributor Dicker Data disclosed on Dec 22 that hackers compromised credentials to access Microsoft Cloud Partner reseller environments.",
+      "defenseModel": "In-House + Vendor IR",
+      "protector": "Dicker Data Security Ops & Microsoft Partner Security Team",
+      "machineStack": "Microsoft Cloud Partner / Reseller Tenant Portal (Stolen Creds)",
+      "mitre": "T1199 \u00b7 Cloud Partner Abuse"
     },
     {
       "id": "20261222-aus-banks-gov",
@@ -475,7 +706,11 @@
       "severity": "High",
       "source": "Australian Federal Briefing",
       "headline": "Agencies suspended online services after Dec wave hit AMP Bank, NAB & Virgin Australia",
-      "summary": "PM Albanese convened state leaders Dec 22 following incidents linked to international AI-assisted cybercrime, including AMP Bank (~5,000 mortgage users via Simpology, Dec 18) and NAB's 5-hour DDoS."
+      "summary": "PM Albanese convened state leaders Dec 22 following incidents linked to international AI-assisted cybercrime, including AMP Bank (~5,000 mortgage users via Simpology, Dec 18) and NAB's 5-hour DDoS.",
+      "defenseModel": "Gov CERT",
+      "protector": "Australian Signals Directorate (ASD / ACSC) + Bank SOCs",
+      "machineStack": "Simpology Third-Party Mortgage API (AMP) & NAB Edge DDoS Scrubbers",
+      "mitre": "T1199 \u00b7 Third-Party Vendor"
     },
     {
       "id": "20261222-svk-muziker",
@@ -488,7 +723,11 @@
       "severity": "Medium",
       "source": "Bitdefender",
       "headline": "European retail platform disclosed breach exposing customer & order records",
-      "summary": "Bratislava-headquartered e-commerce retailer Muziker notified European customers on Dec 22 of unauthorized access exposing customer contact and order history records."
+      "summary": "Bratislava-headquartered e-commerce retailer Muziker notified European customers on Dec 22 of unauthorized access exposing customer contact and order history records.",
+      "defenseModel": "In-House SOC",
+      "protector": "Muziker E-Commerce Security & EU GDPR Response Team",
+      "machineStack": "E-Commerce Order Management & Customer Database",
+      "mitre": "T1190 \u00b7 E-Commerce Breach"
     },
     {
       "id": "20261215-can-cccs",
@@ -501,7 +740,11 @@
       "severity": "Medium",
       "source": "Cyber.gc.ca Advisory",
       "headline": "Federal digital-disruption guidance issued for online financial & insurance claim portals",
-      "summary": "Canadian cyber authorities published Dec 15 resilience directives warning operators and claimants to prepare for service outages impacting online benefits and insurance claims."
+      "summary": "Canadian cyber authorities published Dec 15 resilience directives warning operators and claimants to prepare for service outages impacting online benefits and insurance claims.",
+      "defenseModel": "Gov CERT",
+      "protector": "Canadian Centre for Cyber Security (CSE / CCCS)",
+      "machineStack": "Online Benefits, Financial Assistance & Insurance Claim Portals",
+      "mitre": "T1499 \u00b7 Service Resilience"
     },
     {
       "id": "20261213-ind-autopilot",
@@ -514,7 +757,11 @@
       "severity": "Critical",
       "source": "Group-IB Heist on Autopilot",
       "headline": "Autonomous program drained lender via 183 transfers in 87 mins (1 every 28s)",
-      "summary": "Group-IB documented AI-agent intrusions across 54 financial firms (up from 1 in H1 2026); in another case, an AI agent spent 54 hours inside a financial company, writing 400 scripts to reach 15.6M records."
+      "summary": "Group-IB documented AI-agent intrusions across 54 financial firms (up from 1 in H1 2026); in another case, an AI agent spent 54 hours inside a financial company, writing 400 scripts to reach 15.6M records.",
+      "defenseModel": "Vendor / IR Firm",
+      "protector": "Group-IB Digital Forensics & Financial Fraud Detection Teams",
+      "machineStack": "Exposed Payment API Keys & Forgotten Financial Staging Servers",
+      "mitre": "T1552 \u00b7 Unsecured API Keys"
     },
     {
       "id": "20261209-hkg-insurers",
@@ -527,7 +774,11 @@
       "severity": "High",
       "source": "IA / SFC / Insurance Business Asia",
       "headline": "Automated breach wave hit 7+ HK insurers; regulators urged zero-trust vigilance",
-      "summary": "At least seven Hong Kong insurers were caught in late-2026 cyber breaches alongside Octopus (~29.5k customer/merchant contacts) and URBTIX contractor systems (~1.3M users), triggering joint HKMA/SFC/IA/MPFA alerts."
+      "summary": "At least seven Hong Kong insurers were caught in late-2026 cyber breaches alongside Octopus (~29.5k customer/merchant contacts) and URBTIX contractor systems (~1.3M users), triggering joint HKMA/SFC/IA/MPFA alerts.",
+      "defenseModel": "Gov CERT",
+      "protector": "HKCERT, Insurance Authority, HKMA & External Contractor IR",
+      "machineStack": "Third-Party Contractor Portals (URBTIX / Octopus / 7+ Insurers)",
+      "mitre": "T1199 \u00b7 Third-Party Contractor"
     }
   ]
 }
