@@ -52,7 +52,7 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-3.5">
 
     <!-- Top Game HUD Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -72,13 +72,13 @@
             </span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            Live Global Cyber Security &amp; Hacking Monitor · Drag 3D Earth to rotate, scroll to zoom, hover or click beacons for country dossiers.
+            Live Global Cyber Security &amp; Hacking Monitor · Use <strong>Scan News</strong> to jump hotspot-by-hotspot or drag 3D Earth freely.
           </p>
         </div>
       </div>
 
-      <!-- Player Stats, Record Sheet & Theme -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Player Stats, Manual Scan News Button, Record Sheet & Theme -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-1.5 flex items-center gap-3">
           <div>
             <div class="text-xs text-[var(--muted-foreground)]">Rank</div>
@@ -86,7 +86,7 @@
           </div>
           <div class="h-6 w-px bg-[var(--border)]"></div>
           <div>
-            <div class="text-xs text-[var(--muted-foreground)]">XP Score</div>
+            <div class="text-xs text-[var(--muted-foreground)]">XP</div>
             <div id="player-xp" class="text-xs font-mono font-bold tabular-nums">0 XP</div>
           </div>
           <div class="h-6 w-px bg-[var(--border)]"></div>
@@ -95,6 +95,16 @@
             <div id="mitigated-count" class="text-xs font-mono font-bold tabular-nums text-[var(--success)]">0 / 0</div>
           </div>
         </div>
+
+        <!-- Manual Scan News Button -->
+        <button id="scan-news-btn" onclick="triggerManualScan()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <svg id="scan-btn-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="12" y1="3" x2="12" y2="9"/>
+          </svg>
+          <span id="scan-btn-label">Scan News</span>
+        </button>
 
         <a href="https://docs.google.com/spreadsheets/d/1v3N1MtYQbtB1z22qf0J-6nEKTaHFB-riZeESAgJ92XI/edit" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1.5">
           <span>📊 Record Sheet</span>
@@ -106,14 +116,48 @@
       </div>
     </header>
 
+    <!-- Interactive Manual News Scanner Navigation Bar -->
+    <section id="scanner-bar" class="hidden bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+        <span id="scanner-counter" class="text-xs font-mono font-bold px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0 tabular-nums">
+          SCAN 1 / 39
+        </span>
+        <div class="min-w-0">
+          <div id="scanner-title" class="text-xs font-bold text-[var(--foreground)] truncate"></div>
+          <div id="scanner-headline" class="text-xs text-[var(--primary)] truncate mt-0.5"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button onclick="scanStep(-1)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+          ◀ Prev
+        </button>
+        <button onclick="scanStep(1)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          Next News ▶
+        </button>
+        <button id="auto-glide-btn" onclick="toggleAutoGlide()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+          ▶ Auto-Glide
+        </button>
+        <button onclick="resyncLiveFeed()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Fetch latest incidents.json feed">
+          ⟳ Refresh Feed
+        </button>
+        <button onclick="stopScanner()" class="text-xs px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </section>
+
     <!-- Status & Filters Bar -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
-        <div class="flex items-center gap-2 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
           <span class="text-[var(--muted-foreground)]">
-            Latest Intel Snapshot: <strong id="feed-updated-label" class="text-[var(--foreground)]">2026-12-30</strong> · Daily Automated Feed Active
+            Verified Feed Snapshot: <strong id="feed-updated-label" class="text-[var(--foreground)]">2026-12-30</strong>
           </span>
+          <button id="week-toggle-btn" onclick="toggleWeekOnly()" class="ml-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border cursor-pointer transition">
+            📅 This Week (Dec 22–30)
+          </button>
         </div>
         <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
           <span id="stats-hacked" class="tabular-nums">Hacked: <strong class="text-[var(--error)]">0</strong></span>
@@ -152,7 +196,7 @@
               <span id="coords-readout" class="text-xs font-mono font-normal text-[var(--muted-foreground)] tabular-nums">LAT 22°N · LON 114°E</span>
             </h2>
             <p class="text-xs text-[var(--muted-foreground)]">
-              Drag globe to spin 360° · Scroll or use <span class="font-mono">+ / -</span> to zoom · Click any beacon to fly in &amp; open country list
+              Click <strong>Scan News</strong> to fly incident-by-incident · Or drag globe 360° &amp; click any beacon
             </p>
           </div>
 
@@ -172,10 +216,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap max-w-full pb-1 sm:pb-0">
             <span class="text-xs text-[var(--muted-foreground)] mr-1">Jump to:</span>
-            <button onclick="flyToRegion(114, 24, 1.3)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Asia-Pacific</button>
-            <button onclick="flyToRegion(-92, 38, 1.18)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">North America</button>
-            <button onclick="flyToRegion(6, 48, 1.35)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Europe</button>
-            <button onclick="flyToRegion(72, 28, 1.25)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Central &amp; South Asia</button>
+            <button onclick="flyToRegion(118, 25, 1.28)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Asia-Pacific</button>
+            <button onclick="flyToRegion(-95, 40, 1.18)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">North America</button>
+            <button onclick="flyToRegion(8, 47, 1.35)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Europe</button>
+            <button onclick="flyToRegion(25, 18, 1.18)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Africa &amp; Central Asia</button>
             <button onclick="flyToRegion(148, -32, 1.2)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Australia &amp; NZ</button>
           </div>
 
@@ -208,7 +252,7 @@
               <h2 id="dossier-title" class="text-sm font-bold">Global Priority Feed</h2>
             </div>
             <p id="dossier-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              Click any 3D beacon on Earth to filter incidents by country.
+              Click Scan News or any 3D beacon to inspect country incidents.
             </p>
           </div>
           <button id="clear-country-btn" onclick="selectCountry(null)" class="hidden text-xs px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--background)] cursor-pointer shrink-0">
@@ -239,7 +283,7 @@
     <footer class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <div id="mission-log" class="flex items-center gap-2">
         <span class="font-mono text-[var(--primary)] font-semibold">[CMD LOG]</span>
-        <span>Live 3D Orbital Globe initialized. Click any country beacon to inspect verified global cyber &amp; sector incidents.</span>
+        <span>All 39 verified incidents loaded (including this week's Dec 22–30 global hack wave). Click Scan News for guided 3D navigation.</span>
       </div>
       <div id="footer-snapshot" class="shrink-0 font-mono">
         Snapshot: 2026-12-30
@@ -251,9 +295,14 @@
     let COUNTRIES = {
       "HKG": { name: "Hong Kong", flag: "🇭🇰", lat: 22.3, lon: 114.2 },
       "USA": { name: "United States", flag: "🇺🇸", lat: 38.9, lon: -95.0 },
+      "TWN": { name: "Taiwan", flag: "🇹🇼", lat: 23.7, lon: 121.0 },
+      "TGO": { name: "Togo", flag: "🇹🇬", lat: 6.1, lon: 1.2 },
       "KOR": { name: "South Korea", flag: "🇰🇷", lat: 36.5, lon: 127.8 },
       "SGP": { name: "Singapore", flag: "🇸🇬", lat: 1.35, lon: 103.8 },
       "DEU": { name: "Germany", flag: "🇩🇪", lat: 51.2, lon: 10.4 },
+      "FRA": { name: "France", flag: "🇫🇷", lat: 46.6, lon: 2.2 },
+      "ITA": { name: "Italy", flag: "🇮🇹", lat: 42.5, lon: 12.5 },
+      "SVK": { name: "Slovakia", flag: "🇸🇰", lat: 48.7, lon: 19.7 },
       "UZB": { name: "Uzbekistan", flag: "🇺🇿", lat: 41.3, lon: 64.6 },
       "JPN": { name: "Japan", flag: "🇯🇵", lat: 36.2, lon: 138.5 },
       "CHN": { name: "China", flag: "🇨🇳", lat: 34.5, lon: 106.0 },
@@ -287,6 +336,7 @@
       [[48,38],[65,42],[76,36],[88,28],[90,22],[80,14],[77,8],[72,19],[67,24],[57,26],[49,30],[48,38]],
       [[85,48],[110,52],[135,45],[130,42],[129,35],[126,35],[125,39],[121,39],[122,31],[119,25],[114,22],[108,21],[100,22],[92,27],[78,35],[85,48]],
       [[92,27],[100,22],[108,21],[109,12],[105,9],[101,13],[104,1],[100,6],[98,16],[92,21],[92,27]],
+      [[120.1,22.0],[121.0,25.3],[122.0,25.0],[121.5,22.8],[120.8,21.9],[120.1,22.0]],
       [[130,32],[134,34],[139,35],[142,40],[145,44],[140,42],[136,37],[131,34],[130,32]],
       [[96,5],[105,-6],[114,-8],[114,-7],[106,-5],[99,2],[96,5]],
       [[109,1],[116,6],[118,1],[115,-4],[110,-3],[109,1]],
@@ -296,6 +346,7 @@
     ];
 
     const INDUSTRIES = ["All", "Financial", "Tech", "Insurance", "Government", "Healthcare", "Energy"];
+    const THIS_WEEK_FLOOR = "2026-12-22";
 
     function subdividePolygons(polys) {
       return polys.map(ring => {
@@ -334,7 +385,14 @@
       sector: "all",
       status: "all",
       search: "",
-      theaterMode: false
+      weekOnly: false,
+      theaterMode: false,
+      // Scanner state
+      scanActive: false,
+      scanIndex: -1,
+      scannedIncidentId: null,
+      autoGlideTimer: null,
+      radarSweepStart: 0
     };
 
     let cam = {
@@ -420,6 +478,129 @@
       refreshUI();
     }
 
+    // =========================================================================
+    // MANUAL SCAN NEWS & STEP-BY-STEP GLOBE NAVIGATION
+    // =========================================================================
+    async function triggerManualScan() {
+      state.radarSweepStart = performance.now();
+      if (!state.scanActive) {
+        // First click: refresh live JSON silently, activate scanner bar, jump to #1
+        const icon = document.getElementById("scan-btn-icon");
+        icon.classList.add("animate-spin");
+        await loadLiveFeed();
+        icon.classList.remove("animate-spin");
+
+        state.scanActive = true;
+        state.selectedCountry = null; // Scan across all filtered global news
+        filteredCache = getFilteredIncidents();
+        state.scanIndex = 0;
+        focusScannedIncident();
+      } else {
+        // Subsequent clicks on Scan News step straight to the next breaking report!
+        scanStep(1);
+      }
+    }
+
+    async function resyncLiveFeed() {
+      state.radarSweepStart = performance.now();
+      const icon = document.getElementById("scan-btn-icon");
+      icon.classList.add("animate-spin");
+      await loadLiveFeed();
+      icon.classList.remove("animate-spin");
+      state.scanIndex = 0;
+      focusScannedIncident();
+      logCommand(`Live feed refreshed (${state.incidents.length} verified incidents). Locked onto newest report.`);
+    }
+
+    function scanStep(delta) {
+      filteredCache = getFilteredIncidents();
+      if (filteredCache.length === 0) return;
+      state.scanActive = true;
+      state.radarSweepStart = performance.now();
+      state.scanIndex = (state.scanIndex + delta + filteredCache.length) % filteredCache.length;
+      focusScannedIncident();
+    }
+
+    function focusScannedIncident() {
+      filteredCache = getFilteredIncidents();
+      const bar = document.getElementById("scanner-bar");
+      const btnLabel = document.getElementById("scan-btn-label");
+
+      if (!state.scanActive || filteredCache.length === 0) {
+        bar.classList.add("hidden");
+        state.scannedIncidentId = null;
+        btnLabel.textContent = "Scan News";
+        refreshUI();
+        return;
+      }
+
+      if (state.scanIndex < 0 || state.scanIndex >= filteredCache.length) {
+        state.scanIndex = 0;
+      }
+
+      const inc = filteredCache[state.scanIndex];
+      state.scannedIncidentId = inc.id;
+      state.selectedCountry = inc.country;
+
+      const meta = COUNTRIES[inc.country] || { name: inc.country, flag: "🏳️", lat: 20, lon: 0 };
+      flyToRegion(meta.lon, meta.lat, Math.max(cam.zoom, 1.34));
+
+      bar.classList.remove("hidden");
+      btnLabel.textContent = `Scan Next (${state.scanIndex + 1}/${filteredCache.length})`;
+      document.getElementById("scanner-counter").textContent = `SCAN ${state.scanIndex + 1} / ${filteredCache.length}`;
+      document.getElementById("scanner-title").textContent = `${meta.flag} ${meta.name} · ${inc.date} · ${inc.org} (${inc.industry})`;
+      document.getElementById("scanner-headline").textContent = inc.headline;
+
+      logCommand(`[SCAN ${state.scanIndex + 1}/${filteredCache.length}] ${meta.name}: ${inc.headline}`);
+      refreshUI();
+
+      // Scroll highlighted card smoothly into view inside dossier list
+      setTimeout(() => {
+        const cardEl = document.getElementById(`card-${inc.id}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 60);
+    }
+
+    function toggleAutoGlide() {
+      const btn = document.getElementById("auto-glide-btn");
+      if (state.autoGlideTimer) {
+        clearInterval(state.autoGlideTimer);
+        state.autoGlideTimer = null;
+        btn.textContent = "▶ Auto-Glide";
+        btn.className = "text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer";
+      } else {
+        state.autoGlideTimer = setInterval(() => scanStep(1), 4500);
+        btn.textContent = "⏸ Gliding (4.5s)";
+        btn.className = "text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--primary)] text-[var(--primary)] bg-[var(--background)] cursor-pointer";
+      }
+    }
+
+    function stopScanner() {
+      if (state.autoGlideTimer) {
+        clearInterval(state.autoGlideTimer);
+        state.autoGlideTimer = null;
+      }
+      state.scanActive = false;
+      state.scannedIncidentId = null;
+      state.selectedCountry = null;
+      document.getElementById("scanner-bar").classList.add("hidden");
+      document.getElementById("scan-btn-label").textContent = "Scan News";
+      logCommand("Exited guided News Scanner. Showing full global feed.");
+      refreshUI();
+    }
+
+    function toggleWeekOnly() {
+      state.weekOnly = !state.weekOnly;
+      if (state.scanActive) {
+        state.scanIndex = 0;
+        focusScannedIncident();
+      } else {
+        refreshUI();
+      }
+    }
+
     function saveProgress() {
       try {
         localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
@@ -449,6 +630,7 @@
     function getFilteredIncidents() {
       const q = state.search.trim().toLowerCase();
       return state.incidents.filter(inc => {
+        if (state.weekOnly && inc.date < THIS_WEEK_FLOOR) return false;
         if (state.industry !== "All" && inc.industry !== state.industry) return false;
         if (state.sector !== "all" && inc.sector !== state.sector) return false;
         if (state.status !== "all" && inc.status !== state.status) return false;
@@ -520,9 +702,9 @@
         let dLon = ((cam.targetLon - cam.lon + 540) % 360) - 180;
         let dLat = cam.targetLat - cam.lat;
         let dZoom = cam.targetZoom - cam.zoom;
-        cam.lon += dLon * 0.1;
-        cam.lat += dLat * 0.1;
-        cam.zoom += dZoom * 0.1;
+        cam.lon += dLon * 0.11;
+        cam.lat += dLat * 0.11;
+        cam.zoom += dZoom * 0.11;
         if (Math.abs(dLon) < 0.25 && Math.abs(dLat) < 0.25 && Math.abs(dZoom) < 0.01) {
           cam.lon = cam.targetLon; cam.lat = cam.targetLat; cam.zoom = cam.targetZoom; cam.targetLon = null;
         }
@@ -532,7 +714,7 @@
           cam.lat = Math.max(-72, Math.min(72, cam.lat + cam.velLat));
           cam.velLon *= 0.93;
           cam.velLat *= 0.93;
-        } else if (cam.autoSpin && !state.hoveredCountry) {
+        } else if (cam.autoSpin && !state.hoveredCountry && !state.scanActive) {
           cam.lon = (cam.lon + 0.15) % 360;
         }
       }
@@ -634,6 +816,21 @@
         ctx.closePath(); ctx.fill(); ctx.stroke();
       }
 
+      // Animated Radar Sweep Pulse when Scan News is clicked
+      if (state.radarSweepStart > 0) {
+        const elapsed = now - state.radarSweepStart;
+        if (elapsed < 1100) {
+          const prog = elapsed / 1100;
+          ctx.strokeStyle = themePalette.primary;
+          ctx.globalAlpha = (1 - prog) * 0.75;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, prog * R, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
       const rimGrad = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R);
       rimGrad.addColorStop(0, "rgba(0,0,0,0)");
       rimGrad.addColorStop(1, themePalette.isLight ? "rgba(30, 58, 138, 0.18)" : "rgba(2, 6, 23, 0.55)");
@@ -669,8 +866,8 @@
         if (!anyVisible) continue;
 
         ctx.strokeStyle = themePalette.primary;
-        ctx.globalAlpha = 0.35;
-        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.32;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         let drawing = false;
         for (const p of arcPts) {
@@ -685,7 +882,7 @@
         if (pkt && !(pkt.z < 0 && Math.hypot(pkt.x, pkt.y) < 1.0)) {
           ctx.globalAlpha = 0.95;
           ctx.fillStyle = themePalette.primary;
-          ctx.beginPath(); ctx.arc(cx + pkt.x * R, cy - pkt.y * R, 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + pkt.x * R, cy - pkt.y * R, 2.3, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
@@ -729,14 +926,24 @@
         ctx.fillStyle = color;
         ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
 
-        const headR = (isSelected || isHovered) ? 8.5 : Math.min(8.5, 5 + list.length * 0.8);
+        const headR = (isSelected || isHovered) ? 9 : Math.min(8.5, 5 + list.length * 0.65);
         ctx.fillStyle = color;
         ctx.beginPath(); ctx.arc(tx, ty, headR, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = themePalette.bg; ctx.lineWidth = 1.6; ctx.stroke();
 
+        // Target Reticle for Selected / Scanned Country
         if (isSelected || isHovered) {
-          ctx.strokeStyle = themePalette.fg; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(tx, ty, headR + 4, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = themePalette.fg;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(tx, ty, headR + 4.5, 0, Math.PI * 2); ctx.stroke();
+
+          if (state.scanActive && isSelected) {
+            ctx.strokeStyle = themePalette.primary;
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.arc(tx, ty, headR + 10, 0, Math.PI * 2); ctx.stroke();
+            ctx.setLineDash([]);
+          }
         }
 
         if (surf.z > 0.12 || isSelected || isHovered) {
@@ -744,10 +951,10 @@
           ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
           const boxW = ctx.measureText(labelText).width + 12;
           const boxH = 20;
-          const bx = tx - boxW / 2, by = ty - headR - boxH - 5;
+          const bx = tx - boxW / 2, by = ty - headR - boxH - 6;
 
           ctx.fillStyle = themePalette.card;
-          ctx.globalAlpha = 0.88;
+          ctx.globalAlpha = 0.9;
           ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 5); ctx.fill();
           ctx.globalAlpha = 1;
 
@@ -826,7 +1033,12 @@
 
     function adjustZoom(delta) { cam.targetLon = null; cam.zoom = Math.max(0.75, Math.min(2.3, cam.zoom + delta)); }
     function flyToRegion(lon, lat, zoom = 1.2) { cam.targetLon = lon; cam.targetLat = lat; cam.targetZoom = zoom; cam.velLon = 0; cam.velLat = 0; }
-    function resetCamera() { state.selectedCountry = null; flyToRegion(114, 22, 1.08); refreshUI(); }
+    function resetCamera() {
+      if (state.scanActive) stopScanner();
+      state.selectedCountry = null;
+      flyToRegion(114, 22, 1.08);
+      refreshUI();
+    }
 
     function toggleAutoSpin() {
       cam.autoSpin = !cam.autoSpin;
@@ -894,7 +1106,12 @@
     function hideTooltip() { document.getElementById("map-tooltip").classList.add("hidden"); }
 
     function selectCountry(code, fly = false) {
+      if (!code && state.scanActive) {
+        stopScanner();
+        return;
+      }
       state.selectedCountry = code;
+      state.scannedIncidentId = null;
       if (code && COUNTRIES[code] && fly) {
         flyToRegion(COUNTRIES[code].lon, COUNTRIES[code].lat, Math.max(cam.zoom, 1.32));
         logCommand(`Locked orbital camera onto ${COUNTRIES[code].name} (${code}).`);
@@ -905,13 +1122,18 @@
       }
     }
 
-    function setIndustry(ind) { state.industry = ind; refreshUI(); }
+    function setIndustry(ind) {
+      state.industry = ind;
+      if (state.scanActive) { state.scanIndex = 0; focusScannedIncident(); }
+      else refreshUI();
+    }
 
     function applyFilters() {
       state.sector = document.getElementById("sector-filter").value;
       state.status = document.getElementById("status-filter").value;
       state.search = document.getElementById("search-input").value;
-      refreshUI();
+      if (state.scanActive) { state.scanIndex = 0; focusScannedIncident(); }
+      else refreshUI();
     }
 
     function mitigateIncident(id) {
@@ -922,7 +1144,7 @@
       const pts = inc.status === "Potential Hack" ? 150 : 120;
       state.xp += pts;
       saveProgress();
-      logCommand(`+${pts} XP · ${inc.status === "Potential Hack" ? "AI Shield deployed" : "Breach triaged"} for ${inc.org}.`);
+      logCommand(`+${pts} XP · ${inc.status === "Potential Hack" ? "Shield deployed" : "Breach triaged"} for ${inc.org}.`);
       refreshUI();
     }
 
@@ -940,6 +1162,15 @@
             : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
         }">${ind}</button>`;
       }).join("");
+
+      const weekBtn = document.getElementById("week-toggle-btn");
+      const weekCount = state.incidents.filter(i => i.date >= THIS_WEEK_FLOOR).length;
+      weekBtn.textContent = state.weekOnly
+        ? `📅 Showing This Week Only (${weekCount})`
+        : `📅 Filter: This Week (${weekCount})`;
+      weekBtn.className = state.weekOnly
+        ? "ml-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+        : "ml-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border cursor-pointer transition bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
     }
 
     function renderCountryQuickStrip(filtered) {
@@ -976,11 +1207,11 @@
       document.getElementById("stats-potential").innerHTML = `Potential: <strong class="text-[var(--warning)]">${activePotential}</strong>`;
 
       const defcon = document.getElementById("defcon-badge");
-      if (activeUnmitigated.length >= 14) {
+      if (activeUnmitigated.length >= 20) {
         defcon.textContent = "DEFCON 2 · CRITICAL";
         defcon.style.color = "var(--error)"; defcon.style.borderColor = "var(--error)";
         defcon.style.background = "color-mix(in srgb, var(--error) 14%, transparent)";
-      } else if (activeUnmitigated.length >= 7) {
+      } else if (activeUnmitigated.length >= 10) {
         defcon.textContent = "DEFCON 3 · ELEVATED";
         defcon.style.color = "var(--warning)"; defcon.style.borderColor = "var(--warning)";
         defcon.style.background = "color-mix(in srgb, var(--warning) 14%, transparent)";
@@ -992,9 +1223,17 @@
     }
 
     function renderDossier(filtered) {
-      const list = state.selectedCountry ? filtered.filter(i => i.country === state.selectedCountry) : filtered;
-      const clearBtn = document.getElementById("clear-country-btn");
+      let list = state.selectedCountry ? filtered.filter(i => i.country === state.selectedCountry) : filtered;
+      // When News Scanner is active, float the scanned incident to the very top of the country list
+      if (state.scannedIncidentId) {
+        const idx = list.findIndex(i => i.id === state.scannedIncidentId);
+        if (idx > 0) {
+          const [target] = list.splice(idx, 1);
+          list = [target, ...list];
+        }
+      }
 
+      const clearBtn = document.getElementById("clear-country-btn");
       if (state.selectedCountry && COUNTRIES[state.selectedCountry]) {
         const meta = COUNTRIES[state.selectedCountry];
         document.getElementById("dossier-flag").textContent = meta.flag;
@@ -1004,7 +1243,7 @@
       } else {
         document.getElementById("dossier-flag").textContent = "🌐";
         document.getElementById("dossier-title").textContent = "Global Priority Feed";
-        document.getElementById("dossier-subtitle").textContent = "Click any 3D beacon on Earth to isolate that country's incident list.";
+        document.getElementById("dossier-subtitle").textContent = "Click Scan News or any 3D beacon to isolate a country's list.";
         clearBtn.classList.add("hidden");
       }
 
@@ -1020,15 +1259,19 @@
 
       container.innerHTML = list.map(inc => {
         const isMitigated = state.mitigatedIds.includes(inc.id);
+        const isScanned = state.scannedIncidentId === inc.id;
         const meta = COUNTRIES[inc.country] || { name: inc.country, flag: "🏳️" };
         const isHacked = inc.status === "Hacked";
         const statusColor = isMitigated ? "var(--success)" : (isHacked ? "var(--error)" : "var(--warning)");
         const statusLabel = isMitigated ? "MITIGATED" : inc.status.toUpperCase();
 
         return `
-          <article class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-2 transition ${isMitigated ? "opacity-70" : ""}">
+          <article id="card-${inc.id}" class="bg-[var(--background)] rounded-lg p-3 space-y-2 transition ${isMitigated ? "opacity-70" : ""} ${
+            isScanned ? "border-2 border-[var(--primary)] shadow-md" : "border border-[var(--card-border)]"
+          }">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
+                ${isScanned ? `<span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">ACTIVE SCAN</span>` : ""}
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full border" style="color: ${statusColor}; border-color: ${statusColor}; background: color-mix(in srgb, ${statusColor} 12%, transparent);">${statusLabel}</span>
                 <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${inc.sector === "Government" ? "🏛️ Gov" : "🏢 Private"}</span>
                 <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${inc.industry}</span>
@@ -1048,7 +1291,7 @@
                 isMitigated
                   ? `<span class="text-xs font-semibold text-[var(--success)]">✓ Secured</span>`
                   : `<button onclick="mitigateIncident('${inc.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-                      ${isHacked ? "Contain Breach (+120 XP)" : "Deploy AI Shield (+150 XP)"}
+                      ${isHacked ? "Contain Breach (+120 XP)" : "Deploy Shield (+150 XP)"}
                     </button>`
               }
             </div>
