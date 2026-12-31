@@ -1,8 +1,8 @@
-name: Daily Cyber Threat Feed Sync
+name: Twice-Daily Cyber Threat Feed Sync
 
 on:
   schedule:
-    - cron: '15 1 * * *' # Runs daily at 09:15 HKT (01:15 UTC)
+    - cron: '15 0,12 * * *' # Runs twice daily at 08:15 HKT & 20:15 HKT (00:15 & 12:15 UTC)
   workflow_dispatch:
 
 permissions:
@@ -20,17 +20,17 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch latest CISA KEV advisories
+      - name: Harvest latest global cyber news (The Hacker News, BleepingComputer, Ransomware.live & CISA KEV)
         run: node scripts/update_feed.mjs
 
       - name: Commit updated incidents feed
         run: |
           if git diff --quiet data/incidents.json; then
-            echo "No feed changes today."
+            echo "No feed changes on this run."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/incidents.json
-          git commit -m "chore(intel): daily global cyber threat feed sync"
+          git commit -m "chore(intel): twice-daily global cyber threat feed sync"
           git push
