@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "countries": {
     "HKG": {
       "name": "Hong Kong",
@@ -147,6 +147,82 @@
     }
   },
   "incidents": [
+    {
+      "id": "live-20270101-anthropic-confirms-failed-cyberattacks-ami",
+      "country": "USA",
+      "org": "Anthropic",
+      "sector": "Private",
+      "industry": "Tech",
+      "date": "2027-01-01",
+      "publishedAt": "2026-12-31T16:14:11.000Z",
+      "status": "Hacked",
+      "severity": "Critical",
+      "source": "BleepingComputer (Live Sync)",
+      "headline": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "defenseModel": "Machine / AI Defense",
+      "protector": "Automated EDR / WAF Telemetry & Rapid Patch Pipeline",
+      "machineStack": "Anthropic Stack",
+      "mitre": "T1190 · Exploit Public App",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+      "id": "live-20261231-vail-resorts-data-breach-exposed-personal-",
+      "country": "USA",
+      "org": "Vail Resorts data",
+      "sector": "Private",
+      "industry": "Tech",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T15:49:47.000Z",
+      "status": "Hacked",
+      "severity": "Critical",
+      "source": "BleepingComputer (Live Sync)",
+      "headline": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "defenseModel": "In-House SOC",
+      "protector": "Enterprise SOC & Vendor Security Engineering",
+      "machineStack": "Vail Resorts data Stack",
+      "mitre": "T1486 · Ransomware Impact",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"
+    },
+    {
+      "id": "live-20261231-zerotier-discloses-breach-linked-to-suspec",
+      "country": "USA",
+      "org": "ZeroTier Discloses",
+      "sector": "Private",
+      "industry": "Tech",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T15:17:26.000Z",
+      "status": "Hacked",
+      "severity": "Critical",
+      "source": "The Hacker News (Live Sync)",
+      "headline": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2",
+      "defenseModel": "In-House SOC",
+      "protector": "Enterprise SOC & Vendor Security Engineering",
+      "machineStack": "ZeroTier Discloses Stack",
+      "mitre": "T1190 · Exploit Public App",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+    },
+    {
+      "id": "live-20261231-zoho-confirms-data-breach-after-hackers-co",
+      "country": "USA",
+      "org": "Zoho",
+      "sector": "Private",
+      "industry": "Tech",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T14:45:30.000Z",
+      "status": "Hacked",
+      "severity": "Critical",
+      "source": "BleepingComputer (Live Sync)",
+      "headline": "Zoho confirms data breach after hackers compromise employee accounts",
+      "summary": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "defenseModel": "In-House SOC",
+      "protector": "Enterprise SOC & Vendor Security Engineering",
+      "machineStack": "Zoho Stack",
+      "mitre": "T1190 · Exploit Public App",
+      "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/"
+    },
     {
       "id": "live-20261231-github-rushes-to-fix-flaw-that-could-compr",
       "country": "USA",
@@ -1571,5 +1647,5 @@
       "mitre": "T1199 · Third-Party Contractor"
     }
   ],
-  "lastSyncedAt": "2026-12-31 21:12 HKT"
+  "lastSyncedAt": "2027-01-01 09:25 HKT"
 }
